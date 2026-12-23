@@ -69,6 +69,7 @@
     grabatoy: 'assets/ic_g_gt.png',
     wildfish: 'assets/ic_g_wf.png',
     rockethit: 'assets/ic_g_rh.png',
+    potionsort: 'assets/ic_g_bs.png',
     pinjam: 'assets/ic_g_pin.png',
     pinpull: 'assets/ic_g_pin.png',
     colorcube: 'assets/ic_g_cc.png',
@@ -359,6 +360,17 @@
       priceBDT: 200,
       status: 'active',
       os: 'Android',
+      plans: [{ days: 30, price: 200, label: '30 Days Single Game' }]
+    },
+    {
+      id: 'potionsort',
+      name: 'Potion Sort: Color Water Sort',
+      category: 'SINGLE GAME',
+      subtitle: '0.01s Level Complete • Energy Hack • Auto-Win Loop',
+      durationDays: 30,
+      priceBDT: 200,
+      status: 'active',
+      os: 'Android (Root)',
       plans: [{ days: 30, price: 200, label: '30 Days Single Game' }]
     }
   ];
