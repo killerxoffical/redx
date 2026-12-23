@@ -56,35 +56,71 @@
     cryptominer: 'assets/ic_g_cryptominer.png'
   };
 
+  const GAME_BANNER_MAP = {
+    all_offerwall: 'assets/hero_showcase.jpg',
+    gossipharbor: 'https://play-lh.googleusercontent.com/pcsb/AEecphaGIK2nDeONHKfpG-GctQ5CBbFELahbD33tpWBD3mVBcU-LTiE_IicNLn4mfWWzazMV86Lu30kJGULN0yKvuwl2rfCRnhk=s0-br30',
+    chaoscruiser: 'https://play-lh.googleusercontent.com/3--4_izQ1g31-LIswC7YpP7VDJhH4kO8J_-drQgUmMXRzm2N-bSctLvyPo4b0DG0ECfwrh4FLhwoWqBCkJUuSw=s0-br30',
+    cryptominer: 'https://play-lh.googleusercontent.com/X0NnUrpw9J4btYf-3Ch_SzVTMa9hzYShIu0qz4g53HzgTG2XNBJmh4eKqwvmpxYHqur-Ry03RocklEyBpI2pefE=s0-br30',
+    ballsort: 'https://play-lh.googleusercontent.com/NhEaWFPMFnpSlB3fWKBYzc74vfmPnY8EvYZRWOZRxF6ThhyQ6b0sje7uc2HOWblSOiSpyzpG9NNvhoqRsFLweg=s0-br30',
+    monkeyhop: 'https://play-lh.googleusercontent.com/uRRGL8VHFABwoV1UTh-ug1vLpisD4X4Kfpy5BdpPtZNv11GpOPbU6lgwDocQQqZZ5qjEbLBdOjxXc_li0eo2S5s=s0-br30',
+    sandwichtower: 'https://play-lh.googleusercontent.com/9qATTl1ds1pgBhI-URSg5elUstYADdPqkEjGI8cOWI1gLjS3cevBXIZP1q_4u8j_84Dnd4Ae01e6ztCF4I-z=s0-br30',
+    deepseadiver: 'https://play-lh.googleusercontent.com/Uito1-7SHdlD0lguCY03lJa3KK4oq7JBdRkgGhtXe0qVYEN8Ednrz1Gwc9juSWQ32W3cnk9DvcduFfC7Bx9g=s0-br30',
+    penguinfrost: 'https://play-lh.googleusercontent.com/4Do5X8AFuGCXdAtiuerflpQATncSDVckL8ruMkc9UDlLgfllvgRPpfXT6q1xQY7Q8lzke8K7KtNDn5Lw9_9i=s0-br30',
+    crazyaim: 'https://play-lh.googleusercontent.com/oo6ZewpoMFQ1WjIr6YwMPwLCMHJ6tVooTA2PilPh2X_222Xhgwy9x_d1w6VXjdeV2sYHSjKW51rV1KmG3iJULg=s0-br30',
+    shootsnakes: 'https://play-lh.googleusercontent.com/6uYVn0rujHmfEp0AC4CjnVxsy1azv9jr0NtArR2Cjdb7rdDzf67wtgrHfOcCtDhm883Gj2WKWQr6C4C0jLLz=s0-br30',
+    wavehold: 'https://play-lh.googleusercontent.com/Ne8_xXmaULrG452Ee3hM0AK-FKFLG1KKnOtFJrgrG2jG6nAq3OiqPy6BrzJ6_JGq6TiyS41dOeA95VR8iTEJ=s0-br30'
+  };
+
+  function resolveBanner(key, text, icon) {
+    if (GAME_BANNER_MAP[key]) return { banner: GAME_BANNER_MAP[key], hasBanner: true };
+    for (const [k, url] of Object.entries(GAME_BANNER_MAP)) {
+      if (text.includes(k)) return { banner: url, hasBanner: true };
+    }
+    return { banner: icon, hasBanner: false };
+  }
+
   function getGameAssets(id, title = '') {
     const key = String(id || '').toLowerCase().replace(/[^a-z0-9_]/g, '');
-    if (GAME_ICON_MAP[key]) return { icon: GAME_ICON_MAP[key] };
+    let icon = GAME_ICON_MAP[key] || '';
     const text = `${key} ${String(title || '').toLowerCase()}`;
-    if (text.includes('all') && (text.includes('game') || text.includes('offerwall') || text.includes('package'))) return { icon: 'assets/all_games_logo.png' };
-    if (text.includes('chaos') || text.includes('cruiser')) return { icon: 'assets/ic_g_chaoscruiser.png' };
-    if (text.includes('crypto') || text.includes('miner')) return { icon: 'assets/ic_g_cryptominer.png' };
-    if (text.includes('pin')) return { icon: 'assets/ic_g_pin.png' };
-    if (text.includes('monkey')) return { icon: 'assets/ic_g_mh.png' };
-    if (text.includes('ball')) return { icon: 'assets/ic_g_bs.png' };
-    if (text.includes('sandwich')) return { icon: 'assets/ic_g_st.png' };
-    if (text.includes('dragon')) return { icon: 'assets/ic_g_dd.png' };
-    if (text.includes('diver') || text.includes('sea')) return { icon: 'assets/ic_g_ds.png' };
-    if (text.includes('forest')) return { icon: 'assets/ic_g_fc.png' };
-    if (text.includes('flow')) return { icon: 'assets/ic_g_fs.png' };
-    if (text.includes('pool') || text.includes('oneshot')) return { icon: 'assets/ic_g_osp.png' };
-    if (text.includes('panda')) return { icon: 'assets/ic_g_pc.png' };
-    if (text.includes('penguin')) return { icon: 'assets/ic_g_pf.png' };
-    if (text.includes('crazy')) return { icon: 'assets/ic_g_ca.png' };
-    if (text.includes('snake')) return { icon: 'assets/ic_g_ss.png' };
-    if (text.includes('wave')) return { icon: 'assets/ic_g_wh.png' };
-    if (text.includes('gossip')) return { icon: 'assets/ic_g_gh.png' };
-    if (text.includes('grab') || text.includes('toy')) return { icon: 'assets/ic_g_gt.png' };
-    if (text.includes('fish')) return { icon: 'assets/ic_g_wf.png' };
-    if (text.includes('rocket')) return { icon: 'assets/ic_g_rh.png' };
-    if (text.includes('color') && text.includes('match')) return { icon: 'assets/ic_g_cmt.png' };
-    if (text.includes('color') || text.includes('candy') || text.includes('cube')) return { icon: 'assets/ic_g_cc.png' };
-    if (text.includes('tile') || text.includes('tower')) return { icon: 'assets/ic_g_tt.png' };
-    return { icon: 'assets/ic_pp_watermark.png' };
+    if (!icon) {
+      if (text.includes('all') && (text.includes('game') || text.includes('offerwall') || text.includes('package'))) icon = 'assets/all_games_logo.png';
+      else if (text.includes('chaos') || text.includes('cruiser')) icon = 'assets/ic_g_chaoscruiser.png';
+      else if (text.includes('crypto') || text.includes('miner')) icon = 'assets/ic_g_cryptominer.png';
+      else if (text.includes('pin')) icon = 'assets/ic_g_pin.png';
+      else if (text.includes('monkey')) icon = 'assets/ic_g_mh.png';
+      else if (text.includes('ball')) icon = 'assets/ic_g_bs.png';
+      else if (text.includes('sandwich')) icon = 'assets/ic_g_st.png';
+      else if (text.includes('dragon')) icon = 'assets/ic_g_dd.png';
+      else if (text.includes('diver') || text.includes('sea')) icon = 'assets/ic_g_ds.png';
+      else if (text.includes('forest')) icon = 'assets/ic_g_fc.png';
+      else if (text.includes('flow')) icon = 'assets/ic_g_fs.png';
+      else if (text.includes('pool') || text.includes('oneshot')) icon = 'assets/ic_g_osp.png';
+      else if (text.includes('panda')) icon = 'assets/ic_g_pc.png';
+      else if (text.includes('penguin')) icon = 'assets/ic_g_pf.png';
+      else if (text.includes('crazy')) icon = 'assets/ic_g_ca.png';
+      else if (text.includes('snake')) icon = 'assets/ic_g_ss.png';
+      else if (text.includes('wave')) icon = 'assets/ic_g_wh.png';
+      else if (text.includes('gossip')) icon = 'assets/ic_g_gh.png';
+      else if (text.includes('grab') || text.includes('toy')) icon = 'assets/ic_g_gt.png';
+      else if (text.includes('fish')) icon = 'assets/ic_g_wf.png';
+      else if (text.includes('rocket')) icon = 'assets/ic_g_rh.png';
+      else if (text.includes('color') && text.includes('match')) icon = 'assets/ic_g_cmt.png';
+      else if (text.includes('color') || text.includes('candy') || text.includes('cube')) icon = 'assets/ic_g_cc.png';
+      else if (text.includes('tile') || text.includes('tower')) icon = 'assets/ic_g_tt.png';
+      else icon = 'assets/ic_pp_watermark.png';
+    }
+    const { banner, hasBanner } = resolveBanner(key, text, icon);
+    return { icon, banner, hasBanner };
+  }
+
+  function generateSecureKey() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const bytes = new Uint8Array(8);
+    crypto.getRandomValues(bytes);
+    const part1 = Array.from(bytes.slice(0, 4), (b) => chars[b % chars.length]).join('');
+    const part2 = Array.from(bytes.slice(4, 8), (b) => chars[b % chars.length]).join('');
+    return `PPREDX-${part1}-${part2}`;
   }
 
   const FALLBACK_PRODUCTS = [
@@ -395,7 +431,8 @@
         <div><strong style="color:#fff;">1. Non-Refundable Deposit Policy:</strong> All wallet deposits (bKash, Nagad, Rocket, Binance Pay / USDT) are final and strictly non-refundable once credited to your wallet. Wallet balance never expires and can be used anytime to buy keys.</div>
         <div><strong style="color:#fff;">2. Rooted Device Requirement (Root Service):</strong> PP RED-X Official is a root-based utility suite. A rooted Android device (Magisk / KernelSU) or rooted emulator (BlueStacks / LDPlayer) is required for memory, bypass, and HWID spoof features.</div>
         <div><strong style="color:#fff;">3. License Pricing &amp; Duration:</strong> Single Game is ৳200 (30 days), All-Game Package is ৳500 (30 days), and Play Point League Hack is ৳300 (7 days) or ৳650 (30 days).</div>
-        <div><strong style="color:#fff;">4. Single-Device HWID Lock:</strong> Each account binds to 1 physical/emulator device ID. 1 free self-service HWID reset is included in Profile. Sharing accounts or reselling keys is prohibited.</div>
+        <div><strong style="color:#fff;">4. Single-Device HWID Lock:</strong> Each account binds to 1 physical/emulator device ID. You can reset your HWID once every 15 days in Profile. Sharing accounts or reselling keys is prohibited.</div>
+        <div><strong style="color:#fff;">5. Gmail Requirement:</strong> Only valid <code>@gmail.com</code> accounts are accepted. Temporary/disposable emails are blocked.</div>
         <div><strong style="color:#fff;">5. Support:</strong> For Binance Pay or technical help, contact Telegram Admin <a href="${ADMIN_TG_URL}" target="_blank" rel="noopener" style="color:var(--color-accent-text);">${ADMIN_TG_HANDLE}</a>.</div>
       </div>
       ${onAgree ? `
@@ -685,7 +722,7 @@
       return `
       <article class="product-card">
         <div class="product-art">
-          <div class="product-art-bg" style="background-image:url('${iconSrc}');"></div>
+          <div class="product-art-bg ${assets.hasBanner ? 'has-banner' : ''}" style="background-image:url('${assets.banner}');"></div>
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <span class="badge badge-accent">${p.category}</span>
             <span class="badge">${p.durationDays} Days</span>
@@ -819,7 +856,12 @@
     const name = u.display_name || u.email?.split('@')[0] || 'User';
     const initials = name.slice(0, 2).toUpperCase();
     const licenses = getUserLicensesArray();
-    const freeResets = u.free_resets !== undefined ? Number(u.free_resets) : (u.allow_reset ? 1 : 1);
+    const nowSec = Math.floor(Date.now() / 1000);
+    const lastResetAt = Number(u.last_hwid_reset_at || 0);
+    const cooldownSec = 15 * 86400;
+    const secRemaining = Math.max(0, (lastResetAt + cooldownSec) - nowSec);
+    const canResetNow = secRemaining === 0;
+    const daysLeftReset = Math.ceil(secRemaining / 86400);
     const hwid = u.bound_device_id || '';
 
     root.innerHTML = `
@@ -959,15 +1001,15 @@
             </div>
 
             <div class="card-muted" style="display:flex;flex-direction:column;justify-content:space-between;text-align:center;">
-              <div style="font-size:12px;color:var(--color-text-tertiary);">Free resets available</div>
-              <div style="font-size:34px;font-weight:800;color:var(--color-accent-primary);margin:8px 0;">${freeResets}</div>
-              <button type="button" class="btn btn-primary btn-block btn-sm" id="resetHwidBtn" ${(!hwid || freeResets <= 0) ? 'disabled' : ''}>
-                Reset HWID
+              <div style="font-size:12px;color:var(--color-text-tertiary);">HWID Reset (15-Day Rule)</div>
+              <div style="font-size:26px;font-weight:800;color:var(--color-accent-primary);margin:8px 0;">${canResetNow ? '1 Ready' : `${daysLeftReset}d left`}</div>
+              <button type="button" class="btn btn-primary btn-block btn-sm" id="resetHwidBtn" ${(!hwid || !canResetNow) ? 'disabled' : ''}>
+                ${canResetNow ? 'Reset HWID' : `Wait ${daysLeftReset}d`}
               </button>
             </div>
           </div>
           <p style="margin:12px 0 0;font-size:12px;color:var(--color-text-muted);">
-            Resetting HWID unbinds your current Android/Emulator so you can log in on a new device.
+            You can reset your bound HWID once every 15 days. Contact @Blackmoney54 for emergency support.
           </p>
         </section>
 
@@ -1136,15 +1178,16 @@
 
     $('#copyHwidBtn', root).addEventListener('click', () => copyText(hwid, 'Device ID copied'));
     $('#resetHwidBtn', root).addEventListener('click', async () => {
-      if (!hwid || freeResets <= 0) return;
+      if (!hwid || !canResetNow) return;
       try {
+        const ts = Math.floor(Date.now() / 1000);
         await rtdb(`/users/${state.uid}/bound_device_id`, 'PUT', '');
         await rtdb(`/users/${state.uid}/bound_hw_root`, 'PUT', '');
         await rtdb(`/users/${state.uid}/bound_hw_unpriv`, 'PUT', '');
         await rtdb(`/users/${state.uid}/device_model`, 'PUT', '');
-        await rtdb(`/users/${state.uid}/free_resets`, 'PUT', Math.max(0, freeResets - 1));
+        await rtdb(`/users/${state.uid}/last_hwid_reset_at`, 'PUT', ts);
         await syncUserDoc();
-        showToast('HWID reset complete! You can now log in on a new device.');
+        showToast('HWID reset complete! Next reset available in 15 days.');
         renderProfile(root);
       } catch (err) {
         showToast(err.message);
@@ -1173,8 +1216,9 @@
         }
         const usedMap = lic.used_devices || {};
         const maxDev = Math.max(1, Number(lic.max_devices || 1));
-        if (lic.redeemed && Object.keys(usedMap).length >= maxDev && !usedMap[state.uid]) {
-          throw new Error('This key has already been redeemed.');
+        const usedByOther = lic.redeemed === true && lic.redeemed_by && lic.redeemed_by !== state.uid && maxDev <= 1;
+        if (usedByOther || (lic.redeemed && Object.keys(usedMap).length >= maxDev && !usedMap[state.uid])) {
+          throw new Error('This key has already been redeemed by another account.');
         }
 
         const nowSec = Math.floor(Date.now() / 1000);
@@ -1199,6 +1243,11 @@
         await rtdb(`/licenses/${key}/redeemed_by`, 'PUT', state.uid);
         await rtdb(`/licenses/${key}/redeemed_email`, 'PUT', u.email || '');
         await rtdb(`/licenses/${key}/redeemed_at`, 'PUT', nowSec);
+        await rtdb(`/licenses/${key}/used_devices/${state.uid}`, 'PUT', {
+          uid: state.uid,
+          email: u.email || '',
+          redeemed_at: nowSec
+        });
 
         await syncUserDoc();
         showToast(`Key ${key} activated! Unlocked in PP RED-X App.`);
@@ -1410,9 +1459,16 @@
       $('#depSenderInput', root).addEventListener('input', (e) => { ac.senderNumber = e.target.value; });
       $('#depTrxInput', root).addEventListener('input', (e) => { ac.trxId = e.target.value.toUpperCase(); });
       $('#submitDepositBtn', root).addEventListener('click', async () => {
-        const trx = ac.trxId.trim();
+        const trx = ac.trxId.trim().toUpperCase();
         if (trx.length < 5) {
           showToast('Please enter a valid Transaction ID (TrxID).');
+          return;
+        }
+        const alreadyUsedLocal = Object.values(state.userDoc?.deposits || {}).some(
+          (d) => String(d?.trx_id || '').toUpperCase() === trx && d?.status === 'Confirmed'
+        );
+        if (alreadyUsedLocal) {
+          showToast('This TrxID has already been used.');
           return;
         }
         const btn = $('#submitDepositBtn', root);
@@ -1624,7 +1680,7 @@
           return `
           <article class="product-card">
             <div class="product-art">
-              <div class="product-art-bg" style="background-image:url('${iconSrc}');"></div>
+              <div class="product-art-bg ${assets.hasBanner ? 'has-banner' : ''}" style="background-image:url('${assets.banner}');"></div>
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span class="badge badge-accent">${p.category}</span>
                 <span class="badge">${p.durationDays} Days</span>
@@ -1676,7 +1732,7 @@
       <div class="grid-2" style="grid-template-columns:1.1fr 0.9fr;">
         <div class="card">
           <div class="product-art" style="height:220px;border-radius:var(--radius-md);margin-bottom:14px;">
-            <div class="product-art-bg" style="background-image:url('${p.iconUrl || getGameAssets(p.id, p.name).icon}');"></div>
+            <div class="product-art-bg ${getGameAssets(p.id, p.name).hasBanner ? 'has-banner' : ''}" style="background-image:url('${getGameAssets(p.id, p.name).banner}');"></div>
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <span class="badge badge-accent">${p.category}</span>
               <span class="badge">${p.os}</span>
@@ -1695,7 +1751,7 @@
             ${getProductFeatures(p).map((feat, i) => `
               <div class="feature-row">
                 <div>
-                  <div style="font-weight:700;color:#fff;font-size:14px;">${i + 1}. ${feat.title}</div>
+                  <div class="feature-title-orange">${i + 1}. ${feat.title}</div>
                   <div style="font-size:12px;color:var(--color-text-tertiary);margin-top:2px;">${feat.short}</div>
                 </div>
                 <button type="button" class="btn btn-secondary btn-sm feat-detail-btn" data-idx="${i}">Detail →</button>
@@ -1766,11 +1822,11 @@
         if (curBal < activePlan.price) throw new Error('Insufficient wallet balance.');
 
         const nowSec = Math.floor(Date.now() / 1000);
-        const newKey = `PPREDX-${Math.random().toString(36).slice(2, 6).toUpperCase()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+        const newKey = generateSecureKey();
         const expiresAt = nowSec + activePlan.days * 86400;
         const newBal = Number((curBal - activePlan.price).toFixed(2));
 
-        // 1. Write license key to /licenses/{newKey}
+        // 1. Write single-use license key to /licenses/{newKey}
         await rtdb(`/licenses/${newKey}`, 'PUT', {
           key: newKey,
           active: true,
@@ -1779,6 +1835,9 @@
           redeemed_email: u.email || '',
           redeemed_at: nowSec,
           max_devices: 1,
+          used_devices: {
+            [state.uid]: { uid: state.uid, email: u.email || '', redeemed_at: nowSec }
+          },
           duration_days: activePlan.days,
           allowed_games: p.id === 'all_offerwall' ? ['all_offerwall'] : [p.id],
           note: `Web Store Purchase (${p.name})`
@@ -1986,6 +2045,13 @@
       const errBox = $('#authErrorMsg');
       const submitBtn = $('#authSubmitBtn');
       errBox.classList.add('hidden');
+
+      if (state.authMode === 'signup' && !email.endsWith('@gmail.com')) {
+        $('#authModal').classList.remove('hidden');
+        errBox.textContent = 'Only @gmail.com email addresses are allowed. Temp mail is blocked.';
+        errBox.classList.remove('hidden');
+        return;
+      }
       submitBtn.disabled = true;
       submitBtn.textContent = 'Connecting...';
 

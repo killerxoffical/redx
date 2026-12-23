@@ -1123,6 +1123,12 @@ button, input, select, textarea, a {
   z-index: 0;
 }
 
+.product-art-bg.has-banner {
+  inset: 0;
+  filter: brightness(0.62) saturate(1.12);
+  transform: scale(1.02);
+}
+
 .product-art::after {
   content: '';
   position: absolute;
@@ -1186,6 +1192,12 @@ button, input, select, textarea, a {
 
 .feature-row:hover {
   border-color: var(--color-border-pill);
+}
+
+.feature-title-orange {
+  font-weight: 700;
+  color: var(--color-accent-text);
+  font-size: 14.5px;
 }
 
 .product-body {
