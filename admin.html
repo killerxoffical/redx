@@ -1611,19 +1611,21 @@ function renderUsers() {
     return;
   }
 
-  const gamesOpts = (Object.values(store.games).length ? Object.values(store.games) : Object.values(DEFAULT_GAMES))
+  const gamesOpts = `<option value="all_offerwall">ALL GAME PACKAGE (Full Pass)</option>` + (Object.values(store.games).length ? Object.values(store.games) : Object.values(DEFAULT_GAMES))
     .map(g => `<option value="${esc(g.id)}">${esc(g.title)}</option>`).join("");
 
   box.innerHTML = `<div class="users-grid">` + arr.map(u => {
-    const gl = u.game_licenses && typeof u.game_licenses === "object" ? Object.values(u.game_licenses) : [];
-    const licHtml = gl.map(l => {
+    const glEntries = u.game_licenses && typeof u.game_licenses === "object" ? Object.entries(u.game_licenses) : [];
+    const licHtml = glEntries.map(([entryKey, l]) => {
+      if (!l || typeof l !== "object") return "";
+      const gid = l.game_id || entryKey;
       const exp = l.expires_at
         ? (l.expires_at < now ? "Expired" : `${fmtRemainingDur(l.expires_at - now)} • ${new Date(l.expires_at * 1000).toLocaleDateString()}`)
         : "Lifetime";
       return `<span class="pill ${l.expires_at && l.expires_at < now ? "pill-bad" : "pill-ok"}" style="margin:2px 4px 2px 0;">
-        <img src="${esc(getLogoForGame(l.game_id))}" class="game-logo-xs" alt="">
-        ${esc(getTitleForGame(l.game_id))}: ${exp}
-        <a href="#" onclick="revokeUserGame('${esc(u.uid)}','${esc(l.game_id)}');return false;" title="Revoke License" style="color:#dc2626;margin-left:5px;text-decoration:none;font-weight:900;">✕</a>
+        <img src="${esc(getLogoForGame(gid))}" class="game-logo-xs" alt="">
+        ${esc(gid === "all_offerwall" || gid === "all" ? "ALL GAME PACKAGE" : getTitleForGame(gid))}: ${exp}
+        <a href="#" onclick="revokeUserGame('${esc(u.uid)}','${esc(gid)}');return false;" title="Revoke License" style="color:#dc2626;margin-left:5px;text-decoration:none;font-weight:900;">✕</a>
       </span>`;
     }).join("") || `<span style="font-size:11.5px;color:var(--muted);">No active game licenses</span>`;
 
@@ -1664,13 +1666,17 @@ function renderUsers() {
             <div class="user-meta-val">${esc(lastLoginStr)}</div>
           </div>
           <div>
+            <div class="user-meta-lbl">Wallet Balance</div>
+            <div class="user-meta-val" style="color:#059669;font-weight:800;">৳ ${Number(u.wallet_balance_bdt || 0).toFixed(2)}</div>
+          </div>
+          <div>
             <div class="user-meta-lbl">User UID</div>
             <div class="user-meta-val mono" style="cursor:pointer;" onclick="copyText('${esc(u.uid)}')" title="Copy UID">${esc(u.uid)}</div>
           </div>
         </div>
 
         <div>
-          <div class="user-meta-lbl" style="margin-bottom:4px;">Active Game Licenses (${gl.length})</div>
+          <div class="user-meta-lbl" style="margin-bottom:4px;">Active Game Licenses (${glEntries.length})</div>
           <div style="display:flex;flex-wrap:wrap;align-items:center;">${licHtml}</div>
         </div>
 
@@ -1685,6 +1691,7 @@ function renderUsers() {
 
       <div class="user-box-foot">
         <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-green" onclick="adjustUserWallet('${esc(u.uid)}')" title="Set or add Wallet Balance (BDT)">💰 Wallet ±</button>
           <button class="btn btn-sm btn-sky" onclick="unbindUserDevice('${esc(u.uid)}')" title="Reset device login lock so user can login again">🔓 Reset Login</button>
           <button class="btn btn-sm ${isAccBanned ? "btn-green" : "btn-red"}" onclick="toggleBanAccount('${esc(u.uid)}')">${isAccBanned ? "✅ Unban Acc" : "🚫 Ban Acc"}</button>
           ${u.bound_device_id ? `<button class="btn btn-sm ${isDevBanned ? "btn-green" : "btn-red"}" onclick="toggleBanDevice('${esc(u.bound_device_id)}','${esc(u.email || "")}')">${isDevBanned ? "✅ Unban Dev" : "🔨 Ban Dev"}</button>` : ""}
@@ -1722,10 +1729,35 @@ async function unbindUserDevice(uid) {
     bound_hw_unpriv: ""
   });
   store.users[uid].bound_device_id = "";
+  await rtdb(`/users/${encodeURIComponent(uid)}/last_hwid_reset_at`, "PUT", 0);
   store.users[uid].bound_hw_root = "";
   store.users[uid].bound_hw_unpriv = "";
+  store.users[uid].last_hwid_reset_at = 0;
   refreshUI();
   showToast("Login reset! User can log in on a new device.", "ok");
+}
+
+async function adjustUserWallet(uid) {
+  const u = store.users[uid]; if (!u) return;
+  const cur = Number(u.wallet_balance_bdt || 0);
+  const raw = prompt(`User: ${u.email || uid}\nCurrent Wallet: ৳${cur.toFixed(2)}\n\nEnter +amount to ADD (e.g. +200), -amount to SUBTRACT (e.g. -50), or exact number to SET:`, "+200");
+  if (raw === null) return;
+  const s = raw.trim();
+  if (!s) return;
+  let next = cur;
+  if (s.startsWith("+") || s.startsWith("-")) {
+    const delta = Number(s);
+    if (isNaN(delta)) return showToast("Invalid amount", "err");
+    next = Math.max(0, Number((cur + delta).toFixed(2)));
+  } else {
+    const val = Number(s);
+    if (isNaN(val) || val < 0) return showToast("Invalid amount", "err");
+    next = Number(val.toFixed(2));
+  }
+  await rtdb(`/users/${encodeURIComponent(uid)}/wallet_balance_bdt`, "PUT", next);
+  u.wallet_balance_bdt = next;
+  refreshUI();
+  showToast(`Wallet updated to ৳${next.toFixed(2)} for ${u.email || uid}`, "ok");
 }
 
 async function toggleBanAccount(uid) {
