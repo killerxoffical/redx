@@ -1294,8 +1294,8 @@
       { id: 'bKash', label: 'bKash Personal (Auto-Verify)', icon: 'assets/pay_bkash.png' },
       { id: 'Nagad', label: 'Nagad Personal (Auto-Verify)', icon: 'assets/pay_nagad.png' },
       { id: 'Rocket', label: 'Rocket Personal (Auto-Verify)', icon: 'assets/pay_rocket.png' },
-      { id: 'Binance', label: 'Binance Pay / USDT (Telegram Admin)', icon: '' },
-      { id: 'TelegramStars', label: 'Telegram Stars (Telegram Admin)', icon: '' }
+      { id: 'Binance', label: 'Binance Pay / USDT (Telegram Admin)', icon: 'assets/pay_binance.svg' },
+      { id: 'TelegramStars', label: 'Telegram Stars (Telegram Admin)', icon: 'assets/pay_tg_stars.svg' }
     ];
     const payNumber = state.gatewayNumbers[ac.method] || '';
     const isAdminContact = ac.method === 'Binance' || ac.method === 'TelegramStars';
@@ -1357,7 +1357,10 @@
               `).join('')}
             </div>
           ` : isAdminContact ? `
-            <h2 class="card-title">Pay via ${ac.method === 'TelegramStars' ? 'Telegram Stars' : 'Binance Pay / USDT'}</h2>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px;">
+              ${methods.find((m) => m.id === ac.method)?.icon ? `<img src="${methods.find((m) => m.id === ac.method).icon}" alt="${ac.method}" style="width:32px;height:32px;border-radius:7px;object-fit:contain;" />` : ''}
+              <h2 class="card-title">Pay via ${ac.method === 'TelegramStars' ? 'Telegram Stars' : 'Binance Pay / USDT'}</h2>
+            </div>
             <p class="card-subtitle">Message our Telegram Admin to pay <strong>${formatBDT(ac.amount)}</strong> via ${ac.method === 'TelegramStars' ? 'Telegram Stars' : 'Binance Pay'} and get instant wallet credit.</p>
             <div class="card-muted" style="margin:16px 0;display:flex;flex-direction:column;gap:14px;">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
