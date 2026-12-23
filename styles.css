@@ -99,11 +99,13 @@ html {
   font-family: var(--font-family-primary);
   font-size: var(--font-size-base);
   line-height: var(--line-height-base);
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  overflow-x: hidden;
   background:
     radial-gradient(900px 420px at 82% -8%, rgba(255, 128, 21, 0.08), transparent 65%),
     radial-gradient(700px 380px at 10% 10%, rgba(56, 189, 248, 0.04), transparent 60%),
@@ -763,6 +765,8 @@ button, input, select, textarea, a {
   font-size: 15.84px;
   font-weight: 700;
   color: var(--color-text-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .wallet-add-btn {
@@ -1129,6 +1133,16 @@ button, input, select, textarea, a {
   transform: scale(1.02);
 }
 
+.product-art-bg.product-art-bg-fallback {
+  inset: 0;
+  filter: none;
+  transform: none;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(255, 138, 0, 0.26), transparent 55%),
+    radial-gradient(circle at 18% 85%, rgba(255, 94, 0, 0.14), transparent 55%),
+    linear-gradient(135deg, #1a1f27 0%, #101317 58%, #1c140c 100%);
+}
+
 .product-art::after {
   content: '';
   position: absolute;
@@ -1361,45 +1375,122 @@ button, input, select, textarea, a {
     display: none;
   }
   .dash-header {
-    height: 60px;
+    height: 58px;
   }
   .dash-header-inner,
   .container {
-    padding: 0 14px;
+    padding: 0 12px;
+  }
+  .dash-header-left,
+  .dash-header-right {
+    gap: 6px;
+  }
+  #dashBrandBtn span {
+    font-size: 13.5px !important;
+    white-space: nowrap;
+  }
+  .icon-btn {
+    width: 34px;
+    height: 34px;
   }
   .dash-main {
-    padding: 20px 14px 84px;
+    padding: 18px 12px 84px;
   }
   .page-title {
-    font-size: 24px;
+    font-size: 22px;
   }
   .hero {
-    padding: 40px 0 36px;
+    padding: 36px 0 32px;
   }
   .hero-grid,
   .grid-2,
   .grid-3,
   .grid-4,
-  .hwid-grid,
-  .stepper {
+  .hwid-grid {
     grid-template-columns: 1fr !important;
   }
+  /* Keep Add Credit Stepper & Store Category Tabs compact side-by-side on mobile */
+  .stepper {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .step-item {
+    padding: 9px 8px;
+    gap: 7px;
+  }
+  .step-item strong {
+    font-size: 12px;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .step-item .step-sub {
+    display: none;
+  }
+  .step-num {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+  .store-cat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-bottom: 14px !important;
+  }
+  .store-cat-grid .category-banner {
+    padding: 10px 8px;
+    border-radius: var(--radius-md);
+  }
+  .store-cat-grid .cat-eyebrow,
+  .store-cat-grid .cat-count {
+    display: none;
+  }
+  .store-cat-grid .cat-title {
+    font-size: 11.5px !important;
+    margin-top: 0 !important;
+    line-height: 1.25;
+  }
   .amount-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .choice-card {
+    padding: 11px 10px;
+    font-size: 14px;
   }
   .card {
     padding: 16px;
   }
   .wallet-pill {
-    font-size: 13.5px;
-    padding: 3px 3px 3px 10px;
-    gap: 6px;
+    font-size: 12.5px;
+    padding: 3px 3px 3px 8px;
+    gap: 5px;
   }
-  .wallet-pill span.wallet-label {
-    display: none;
+  .wallet-add-btn {
+    width: 24px;
+    height: 24px;
+    font-size: 15px;
+  }
+  .avatar-btn {
+    padding: 3px 6px 3px 3px;
+    gap: 4px;
+  }
+  .avatar-circle {
+    width: 26px;
+    height: 26px;
+    font-size: 11px;
   }
   .floating-promo {
-    right: 12px;
-    bottom: 12px;
+    right: 10px;
+    bottom: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  #dashBrandBtn span {
+    display: none;
   }
 }

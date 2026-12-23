@@ -52,34 +52,45 @@
     colorcube: 'assets/ic_g_cc.png',
     colormatch: 'assets/ic_g_cmt.png',
     tile: 'assets/ic_g_tt.png',
+    tiletriple: 'assets/ic_g_tt.png',
     chaoscruiser: 'assets/ic_g_chaoscruiser.png',
     cryptominer: 'assets/ic_g_cryptominer.png'
   };
 
   const GAME_BANNER_MAP = {
     all_offerwall: 'assets/all_games_banner.jpg',
-    gossipharbor: 'https://play-lh.googleusercontent.com/UAlGNLgnQRVs-XrK_mUGJw1h_nlO1Ykv0jZK-YoRrRYIGIWmRdE_CCPB7U34jAiz4xLWUAqQ5Me7Daq7N_8=w1056',
-    chaoscruiser: 'https://play-lh.googleusercontent.com/3--4_izQ1g31-LIswC7YpP7VDJhH4kO8J_-drQgUmMXRzm2N-bSctLvyPo4b0DG0ECfwrh4FLhwoWqBCkJUuSw=s0-br30',
-    cryptominer: 'https://play-lh.googleusercontent.com/X0NnUrpw9J4btYf-3Ch_SzVTMa9hzYShIu0qz4g53HzgTG2XNBJmh4eKqwvmpxYHqur-Ry03RocklEyBpI2pefE=s0-br30',
-    ballsort: 'https://play-lh.googleusercontent.com/NhEaWFPMFnpSlB3fWKBYzc74vfmPnY8EvYZRWOZRxF6ThhyQ6b0sje7uc2HOWblSOiSpyzpG9NNvhoqRsFLweg=s0-br30',
-    monkeyhop: 'https://play-lh.googleusercontent.com/qeqi1yCb0jX3y7xT82DTROHghjomvChDd5LERI2twlHbcnPWUdfY3oQCDdBldxAMX4sW-HjPpjSSoe7M0VOXIio=w1056',
+    ballsort: 'https://play-lh.googleusercontent.com/oWcZxQQHMt61iorvo66R3PoIIfE1By7Z5e8LGc8ZRVBm_Tu-fr1c0IYx4pIdic3N6B8c3wo-Osjgucvc6y3i3Kg=w1056',
+    monkeyhop: 'https://play-lh.googleusercontent.com/jUWyW8wg6JtnEReqbos031rvzdcLuYRWvCMjB_ir1BJcDWshTV5-suuPbV2doqIupOjhq6TZ5HBYpau7nl2-=w1056',
     sandwichtower: 'https://play-lh.googleusercontent.com/7ToIdHUJI5-LQQE8b9sw0kZmzmDXHPY_10TeE3JNS8DFKYxUm2aNdRkty20lkxT935u8nXmgwyX0GIGaOQGZqw=w1056',
+    dragondown: 'https://play-lh.googleusercontent.com/pBrlfWW5DGJ0b75mU3UJjFI1AvOUuxNCqBP5F-TlGuSZTMGz1f8V6PY8lq4czodIleWrTUWLWTE2d_4YMRmNIWU=w1056',
     deepseadiver: 'https://play-lh.googleusercontent.com/k-1-xdAEKLQsbgE0THfc6ew0nRM7zHYMEYykF30x2Us8Pb-TivQDVVgqd6Q5vKlhnx8ZkwvXK2Wpb91umfOG=w1056',
+    forestcleaner: 'https://play-lh.googleusercontent.com/iypXRvK8bmctLkQTodrxxfYcoUeVrpahbU_tsy0_v5dFlZh07OxXm_cpjqsYDlkGGXZ_Bo5AimIifEg4b9m4zA=w1056',
+    flowscapes: 'https://play-lh.googleusercontent.com/T2hCLJzHagKglOLeh8wRNzRHokuu7a2hZ4upCNbRRmHwuYbBfY_ZM-ntSVPAeGkEKQjb0Fpr600FafXCnz06=w1056',
+    oneshotpool: 'https://play-lh.googleusercontent.com/LINkc2Qjf8MzdcU_igtCOk1Gc3m9q_1JCtQ5m6hgEzf_ESwOxfs9TEGIRrHr1lNH6DpqWVguvGWYFmTDOht0=w1056',
+    pandaclimbing: 'https://play-lh.googleusercontent.com/IZx3-VPHqpepTCmLXFtK4YTYdggOs5kZkC4pCTE9sAsl12WKyxZj19bT_ar_RbehfceVLDentQmCp7U8mDKWWik=w1056',
     penguinfrost: 'https://play-lh.googleusercontent.com/g5O8TfVFWXQzYeKWqVDNfp7DXRAmR7eykQAKcONjdxebbsAbEg2kBHi1KggZB_8mxeN1m1f51NTfk4vzbEIIZA=w1056',
-    crazyaim: 'https://play-lh.googleusercontent.com/oo6ZewpoMFQ1WjIr6YwMPwLCMHJ6tVooTA2PilPh2X_222Xhgwy9x_d1w6VXjdeV2sYHSjKW51rV1KmG3iJULg=s0-br30',
-    shootsnakes: 'https://play-lh.googleusercontent.com/JTT-ImEkrbWzIL7w0fP8fQhVmpexdfh7u0P59PJtyJywmQBVolJjunMal6B5dUM6uiFiKnmtHtBbVvcWBMU=w1056',
-    wavehold: 'https://play-lh.googleusercontent.com/Ne8_xXmaULrG452Ee3hM0AK-FKFLG1KKnOtFJrgrG2jG6nAq3OiqPy6BrzJ6_JGq6TiyS41dOeA95VR8iTEJ=s0-br30',
-    rockethit: 'https://play-lh.googleusercontent.com/n5gJklRfyXYZJrMJtDTU6kJXRkqkECFO18OHNbHQmOd91zKh8pWtE2Yj_dqrLO4zb8pwnS3dQ9pFB2qxdT4asw=s0-br30',
-    pinjam: 'https://play-lh.googleusercontent.com/qIhh83groTtbcWonGkvaaerBPkQb7Z8l-qvqxSOVSGSMEZ7D8EX67UErKp2U2LOMXJjedhXEnidpzMqzqJXgxVw=s0-br30',
-    dragondown: 'https://play-lh.googleusercontent.com/4k3awXPyQfFPZF1DS3xB7Bv_ZmkqGYc_utRWB3fNsesWrP24-qsUiSyU8s_Ya3L1yK5OLgEcvOt_7ohQHllYjA=s0-br30'
+    crazyaim: 'https://play-lh.googleusercontent.com/WtNel1AqYeWTgPOHMAeDHjSWSRuLraKMkKCT1gjwNs6BnKMQEDcFjxLwPAGU7PpRJH1xYUhE4dQr7U7c45cJtg=w1056',
+    shootsnakes: 'https://play-lh.googleusercontent.com/jKduj8FGykiE59VAJ5jc03BR7Z4IXDQnDioG2R9qeaIidPjltPBmNrV9zby_-B-LnVv1mvmCIEdPac1gy9Z2=w1056',
+    wavehold: 'https://play-lh.googleusercontent.com/zLGYrHvgQNFOnt1nkJWeXXVNITbPFRynx3GzvtwJtc0VmLlHVTj6UiRH8Hb7c6ZuyihZIN3LRFq2O9kMGGMK7g=w1056',
+    gossipharbor: 'https://play-lh.googleusercontent.com/W1NmS0cARyAgrN5dPntQfM2yIDCKcO_m5oxTgfTG17-RgdJAkKRpDnTlZc3jwSeXVPckPLKugMUfZ3WHzJU6LA=w1056',
+    grabatoy: 'https://play-lh.googleusercontent.com/9TC02Y0WayCoUuI3KTcLgWKBpHfpLNzXYppKvgKXAEc1yn6l-OD0K3GLbjTvbLTMQMn1JKKMnwmhP9dVnQnC83c=w1056',
+    wildfish: 'https://play-lh.googleusercontent.com/xzAASsj8BHJ2PVA1_trTO-h55gTfYGdS0qan1c97zVoqPtwBWp0waEmCD1M0CaFTmsCbbSNvPAFE1av26J-TcQ=w1056',
+    rockethit: 'https://play-lh.googleusercontent.com/y0HxBPqubzBnlBIbjTchuYMF2KaMgxW0nKsRaGTr6iR4BPlY3097v-kF9hKknsBwdwJo1sfIYcdih2oC_ggY=w1056',
+    pinjam: 'https://play-lh.googleusercontent.com/1HEBZwfweP2X2qf-nIc0tt_7Cf9qAfOyWDHMpkWXtwU_R47537WSk_qCQWMzZibiHYTGHTtpCB4pOKm5otVeZA=w1056',
+    pinpull: 'https://play-lh.googleusercontent.com/1HEBZwfweP2X2qf-nIc0tt_7Cf9qAfOyWDHMpkWXtwU_R47537WSk_qCQWMzZibiHYTGHTtpCB4pOKm5otVeZA=w1056',
+    chaoscruiser: 'https://play-lh.googleusercontent.com/RYqaTC2rDSBm9AsXRvOyeOPyHzsTI9ipfEB0PTxMqxoW0n4Oq0ZbbPP8Yhg15tbcNYzIi57lSqZSTr0_wM_fcTM=w1056',
+    cryptominer: 'https://play-lh.googleusercontent.com/8UkFotn0akaUvpR76k2YTHolmS0NDMcho4aug7CMv1vmDbwR0HvrQBXSsQ0Lt8vBwhRziwlfHe5ie1r4lV7u=w1056',
+    tile: 'https://play-lh.googleusercontent.com/V5cI5lLuashEijp7XPU89P5-15OBE2H4dlT_USr_2LXW1kJAwA1MWEit9GICYWMCpv8igQ1__yzETkqv-huZ9Tg=w1056',
+    tiletriple: 'https://play-lh.googleusercontent.com/V5cI5lLuashEijp7XPU89P5-15OBE2H4dlT_USr_2LXW1kJAwA1MWEit9GICYWMCpv8igQ1__yzETkqv-huZ9Tg=w1056'
   };
 
-  function resolveBanner(key, text, icon) {
+  function resolveBanner(key, text) {
+    if (key === 'all') return { banner: GAME_BANNER_MAP.all_offerwall, hasBanner: true };
     if (GAME_BANNER_MAP[key]) return { banner: GAME_BANNER_MAP[key], hasBanner: true };
     for (const [k, url] of Object.entries(GAME_BANNER_MAP)) {
-      if (text.includes(k)) return { banner: url, hasBanner: true };
+      if (k.length >= 4 && text.includes(k)) return { banner: url, hasBanner: true };
     }
-    return { banner: icon, hasBanner: false };
+    return { banner: '', hasBanner: false };
   }
 
   function getGameAssets(id, title = '') {
@@ -725,7 +736,7 @@
       return `
       <article class="product-card">
         <div class="product-art">
-          <div class="product-art-bg ${assets.hasBanner ? 'has-banner' : ''}" style="background-image:url('${assets.banner}');"></div>
+          <div class="product-art-bg ${assets.hasBanner ? 'has-banner' : 'product-art-bg-fallback'}"${assets.hasBanner ? ` style="background-image:url('${assets.banner}');"` : ''}></div>
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <span class="badge badge-accent">${p.category}</span>
             <span class="badge">${p.durationDays} Days</span>
@@ -794,7 +805,6 @@
     $('#dropdownAvatarInitials').textContent = initials;
     $('#dropdownUsername').textContent = name;
     $('#dropdownEmail').textContent = u.email || '';
-    $('#langLabel').textContent = state.lang;
 
     $$('.primary-nav .nav-tab').forEach((btn) => {
       const r = btn.dataset.route;
@@ -830,9 +840,8 @@
   }
 
   function closeAllDropdowns() {
-    $('#langMenu').classList.add('hidden');
-    $('#notifMenu').classList.add('hidden');
-    $('#accountMenu').classList.add('hidden');
+    $('#notifMenu')?.classList.add('hidden');
+    $('#accountMenu')?.classList.add('hidden');
   }
 
   function renderRoute() {
@@ -1303,15 +1312,15 @@
       <div class="stepper">
         <div class="step-item ${ac.step === 1 ? 'is-active' : ac.step > 1 ? 'is-done' : ''}">
           <span class="step-num">1</span>
-          <div><strong>Amount</strong><div style="font-size:12px;color:var(--color-text-tertiary);">Select BDT amount</div></div>
+          <div><strong>Amount</strong><div class="step-sub" style="font-size:12px;color:var(--color-text-tertiary);">Select BDT amount</div></div>
         </div>
         <div class="step-item ${ac.step === 2 ? 'is-active' : ac.step > 2 ? 'is-done' : ''}">
           <span class="step-num">2</span>
-          <div><strong>Payment</strong><div style="font-size:12px;color:var(--color-text-tertiary);">bKash / Nagad / Rocket / Binance / Stars</div></div>
+          <div><strong>Payment</strong><div class="step-sub" style="font-size:12px;color:var(--color-text-tertiary);">bKash / Nagad / Rocket / Binance / Stars</div></div>
         </div>
         <div class="step-item ${ac.step === 3 ? 'is-active' : ''}">
           <span class="step-num">3</span>
-          <div><strong>Confirmation</strong><div style="font-size:12px;color:var(--color-text-tertiary);">${isAdminContact ? 'Telegram Pay' : 'Auto-Verify TrxID'}</div></div>
+          <div><strong>Confirm</strong><div class="step-sub" style="font-size:12px;color:var(--color-text-tertiary);">${isAdminContact ? 'Telegram Pay' : 'Auto-Verify TrxID'}</div></div>
         </div>
       </div>
 
@@ -1643,29 +1652,29 @@
         <span class="badge badge-accent">${state.catalogProducts.length} products available</span>
       </div>
 
-      <div class="grid-3" style="margin-bottom:22px;">
+      <div class="grid-3 store-cat-grid" style="margin-bottom:22px;">
         <button type="button" class="category-banner ${sf.category === 'ALL' ? 'is-active' : ''}" data-cat="ALL">
-          <div style="font-size:11px;font-weight:700;color:${sf.category === 'ALL' ? 'var(--color-accent-text)' : 'var(--color-text-tertiary)'};">CATEGORY</div>
-          <div style="font-size:17px;font-weight:800;color:#fff;margin-top:4px;">ALL PACKAGES</div>
-          <div style="font-size:12px;color:var(--color-text-tertiary);margin-top:4px;">${state.catalogProducts.length} total items</div>
+          <div class="cat-eyebrow" style="font-size:11px;font-weight:700;color:${sf.category === 'ALL' ? 'var(--color-accent-text)' : 'var(--color-text-tertiary)'};">CATEGORY</div>
+          <div class="cat-title" style="font-size:17px;font-weight:800;color:#fff;margin-top:4px;">ALL PACKAGES</div>
+          <div class="cat-count" style="font-size:12px;color:var(--color-text-tertiary);margin-top:4px;">${state.catalogProducts.length} total items</div>
         </button>
 
         <button type="button" class="category-banner ${sf.category === 'SINGLE GAME' ? 'is-active' : ''}" data-cat="SINGLE GAME">
-          <div style="font-size:11px;font-weight:700;color:${sf.category === 'SINGLE GAME' ? 'var(--color-accent-text)' : 'var(--color-text-tertiary)'};">OFFERWALL</div>
-          <div style="font-size:17px;font-weight:800;color:#fff;margin-top:4px;display:flex;align-items:center;gap:8px;">
-            <img src="assets/all_games_logo.png" alt="Offerwall Games" style="width:24px;height:24px;border-radius:6px;object-fit:cover;" />
+          <div class="cat-eyebrow" style="font-size:11px;font-weight:700;color:${sf.category === 'SINGLE GAME' ? 'var(--color-accent-text)' : 'var(--color-text-tertiary)'};">OFFERWALL</div>
+          <div class="cat-title" style="font-size:17px;font-weight:800;color:#fff;margin-top:4px;display:flex;align-items:center;gap:8px;">
+            <img src="assets/all_games_logo.png" alt="Offerwall Games" style="width:22px;height:22px;border-radius:6px;object-fit:cover;flex-shrink:0;" />
             <span>OFFERWALL GAMES</span>
           </div>
-          <div style="font-size:12px;color:var(--color-text-tertiary);margin-top:4px;">${owCount} games available</div>
+          <div class="cat-count" style="font-size:12px;color:var(--color-text-tertiary);margin-top:4px;">${owCount} games available</div>
         </button>
 
         <button type="button" class="category-banner ${sf.category === 'LEAGUE HACK' ? 'is-active' : ''}" data-cat="LEAGUE HACK">
-          <div style="font-size:11px;font-weight:700;color:${sf.category === 'LEAGUE HACK' ? 'var(--color-accent-text)' : 'var(--color-text-tertiary)'};">LEAGUE</div>
-          <div style="font-size:17px;font-weight:800;color:#fff;margin-top:4px;display:flex;align-items:center;gap:8px;">
-            <img src="assets/pp_logo.png" alt="Play Point" style="width:24px;height:24px;border-radius:6px;object-fit:contain;" />
-            <span>PLAY POINT LEAGUE HACK</span>
+          <div class="cat-eyebrow" style="font-size:11px;font-weight:700;color:${sf.category === 'LEAGUE HACK' ? 'var(--color-accent-text)' : 'var(--color-text-tertiary)'};">LEAGUE</div>
+          <div class="cat-title" style="font-size:17px;font-weight:800;color:#fff;margin-top:4px;display:flex;align-items:center;gap:8px;">
+            <img src="assets/pp_logo.png" alt="Play Point" style="width:22px;height:22px;border-radius:6px;object-fit:contain;flex-shrink:0;" />
+            <span>PLAY POINT LEAGUE</span>
           </div>
-          <div style="font-size:12px;color:var(--color-text-tertiary);margin-top:4px;">${lgCount} ${lgCount === 1 ? 'game' : 'games'} available</div>
+          <div class="cat-count" style="font-size:12px;color:var(--color-text-tertiary);margin-top:4px;">${lgCount} ${lgCount === 1 ? 'game' : 'games'} available</div>
         </button>
       </div>
 
@@ -1689,7 +1698,7 @@
           return `
           <article class="product-card">
             <div class="product-art">
-              <div class="product-art-bg ${assets.hasBanner ? 'has-banner' : ''}" style="background-image:url('${assets.banner}');"></div>
+              <div class="product-art-bg ${assets.hasBanner ? 'has-banner' : 'product-art-bg-fallback'}"${assets.hasBanner ? ` style="background-image:url('${assets.banner}');"` : ''}></div>
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span class="badge badge-accent">${p.category}</span>
                 <span class="badge">${p.durationDays} Days</span>
@@ -1727,6 +1736,7 @@
     const p = state.catalogProducts.find((x) => x.id === state.selectedProductId) || state.catalogProducts[0];
     const activePlan = p.plans.find((pl) => pl.days === state.productConfig.days) || p.plans[0];
     const bal = Number(state.userDoc?.wallet_balance_bdt || 0);
+    const assets = getGameAssets(p.id, p.name);
 
     root.innerHTML = `
       <div class="page-head">
@@ -1741,7 +1751,7 @@
       <div class="grid-2" style="grid-template-columns:1.1fr 0.9fr;">
         <div class="card">
           <div class="product-art" style="height:220px;border-radius:var(--radius-md);margin-bottom:14px;">
-            <div class="product-art-bg ${getGameAssets(p.id, p.name).hasBanner ? 'has-banner' : ''}" style="background-image:url('${getGameAssets(p.id, p.name).banner}');"></div>
+            <div class="product-art-bg ${assets.hasBanner ? 'has-banner' : 'product-art-bg-fallback'}"${assets.hasBanner ? ` style="background-image:url('${assets.banner}');"` : ''}></div>
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <span class="badge badge-accent">${p.category}</span>
               <span class="badge">${p.os}</span>
@@ -2128,20 +2138,6 @@
       closeAllDropdowns();
       showToast('Signed out.');
       syncShell();
-    });
-
-    $('#langBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      const open = $('#langMenu').classList.contains('hidden');
-      closeAllDropdowns();
-      $('#langMenu').classList.toggle('hidden', !open);
-    });
-    $$('#langMenu [data-lang]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.lang = btn.dataset.lang;
-        closeAllDropdowns();
-        syncShell();
-      });
     });
 
     $('#notifBtn').addEventListener('click', (e) => {
