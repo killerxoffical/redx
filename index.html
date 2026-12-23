@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PP RED-X OFFICIAL</title>
+  <link rel="icon" type="image/png" href="assets/ic_pp_watermark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Nunito:wght@600;700;800&family=RedHatDisplay:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- App-Style Centered Splash Screen -->
+  <div id="splashScreen" class="splash-screen" aria-label="Loading PP RED-X OFFICIAL">
+    <div class="splash-box">
+      <div class="splash-logo-ring">
+        <img src="assets/ic_pp_watermark.png" alt="PP RED-X OFFICIAL" />
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:var(--font-family-display);font-weight:800;font-size:17px;color:#fff;letter-spacing:0.02em;">PP RED-X OFFICIAL</div>
+        <div style="font-size:12px;color:var(--color-text-tertiary);margin-top:2px;">Syncing...</div>
+      </div>
+      <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       LANDING PAGE VIEW
+       ===================================================================== -->
+  <div id="landingView" class="hidden">
+    <header class="landing-nav">
+      <div class="container landing-nav-inner">
+        <a href="#top" class="brand-mark">
+          <img src="assets/ic_pp_watermark.png" alt="PP RED-X OFFICIAL Logo" style="width:36px;height:36px;border-radius:8px;object-fit:contain;background:#14161a;padding:2px;border:1px solid var(--color-border-amber);" />
+          <span>PP RED-X OFFICIAL</span>
+        </a>
+
+        <nav class="landing-links" aria-label="Landing navigation">
+          <a href="#features">Features</a>
+          <a href="#products">Packages</a>
+          <a href="#security">App Sync</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="landingLoginBtn">Sign In</button>
+          <button type="button" class="btn btn-primary btn-sm" id="landingDashBtn">Dashboard</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="badge badge-accent">● Unified App &amp; Web Account Sync</span>
+            <h1 class="hero-title">
+              <span>PP RED-X</span> Offerwall Suite &amp; License Hub.
+            </h1>
+            <p class="hero-desc">
+              Use the same account across the PP RED-X Android app and web dashboard. Deposit to your wallet, keep your balance ready, buy Single Game or Full Offerwall keys anytime, or redeem activation codes instantly.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" id="heroOpenDashBtn">Access Dashboard →</button>
+              <a href="#products" class="btn btn-secondary">View Packages</a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-mini">
+                <div class="stat-mini-val">৳200</div>
+                <div class="stat-mini-lbl">Single Game 30d</div>
+              </div>
+              <div class="stat-mini">
+                <div class="stat-mini-val">৳500</div>
+                <div class="stat-mini-lbl">All Games 30d</div>
+              </div>
+              <div class="stat-mini">
+                <div class="stat-mini-val">24/7</div>
+                <div class="stat-mini-lbl">Instant Key Redeem</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-preview-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <img src="assets/ic_pp_watermark.png" alt="RED-X" style="width:28px;height:28px;border-radius:6px;object-fit:contain;background:#14161a;padding:2px;" />
+                <strong style="color:#fff;font-size:14px;">PP RED-X Console</strong>
+              </div>
+              <span class="badge badge-success">● Synced with App</span>
+            </div>
+            <div class="card-muted" style="margin-bottom:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <div style="font-size:12px;color:var(--color-text-tertiary);">ALL-IN-ONE PASS</div>
+                  <div style="font-weight:700;color:#fff;margin-top:2px;">FULL OFFERWALL PACKAGE</div>
+                </div>
+                <span class="badge badge-accent">30 Days</span>
+              </div>
+              <div class="divider" style="margin:12px 0;"></div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;">
+                <span style="color:var(--color-text-tertiary);">Price: <strong style="color:#fff;">৳500 BDT (All Games)</strong></span>
+                <span style="color:var(--color-status-success);">● Root &amp; Spoof Ready</span>
+              </div>
+            </div>
+            <div class="grid-2" style="gap:10px;">
+              <div class="card-muted" style="padding:12px;">
+                <div style="font-size:12px;color:var(--color-text-tertiary);">WALLET DEPOSIT</div>
+                <div style="font-size:15px;font-weight:800;color:#fff;margin-top:4px;">bKash · Nagad · Rocket · Binance · Stars</div>
+              </div>
+              <div class="card-muted" style="padding:12px;">
+                <div style="font-size:12px;color:var(--color-text-tertiary);">FREE HWID RESETS</div>
+                <div style="font-size:18px;font-weight:800;color:var(--color-accent-primary);margin-top:4px;">1 Available</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">One account for both Web &amp; RED-X App</h2>
+              <p class="section-subtitle">Deposit, manage devices, redeem keys, and unlock games from anywhere.</p>
+            </div>
+          </div>
+          <div class="grid-4">
+            <article class="card">
+              <span class="badge badge-accent" style="margin-bottom:12px;">Unified Auth</span>
+              <h3 class="card-title">App ↔ Web Login</h3>
+              <p class="card-subtitle">Log in with your RED-X app email or create a new account here and sign straight into the APK.</p>
+            </article>
+            <article class="card">
+              <span class="badge badge-accent" style="margin-bottom:12px;">Wallet Top-Up</span>
+              <h3 class="card-title">Deposit &amp; Save</h3>
+              <p class="card-subtitle">Add balance via bKash, Nagad, Rocket, or USDT and buy license keys whenever you need them.</p>
+            </article>
+            <article class="card">
+              <span class="badge badge-accent" style="margin-bottom:12px;">Instant Sync</span>
+              <h3 class="card-title">Buy or Redeem Keys</h3>
+              <p class="card-subtitle">Purchase Full Package or Single Game keys from your wallet, or redeem an existing code immediately.</p>
+            </article>
+            <article class="card">
+              <span class="badge badge-accent" style="margin-bottom:12px;">Device Control</span>
+              <h3 class="card-title">HWID &amp; APK Updates</h3>
+              <p class="card-subtitle">View your bound Android/Emulator device, reset HWID, and download the latest PP RED-X APK.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Products Section -->
+      <section class="section" id="products">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">RED-X Packages &amp; Games</h2>
+              <p class="section-subtitle">30-Day Single Game (৳200) or 30-Day All-Games Package (৳500) — instant key sync.</p>
+            </div>
+            <button type="button" class="btn btn-outline-accent" id="landingViewStoreBtn">Open Full Store →</button>
+          </div>
+          <div class="grid-4" id="landingProductsGrid"></div>
+        </div>
+      </section>
+
+      <!-- Security Section -->
+      <section class="section" id="security">
+        <div class="container">
+          <div class="card" style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:24px;align-items:center;">
+            <div>
+              <span class="badge badge-success" style="margin-bottom:10px;">Firebase Auth &amp; RTDB Synced</span>
+              <h2 class="section-title">Real-Time Sync with PP RED-X Android App</h2>
+              <p class="section-subtitle" style="margin-bottom:18px;">
+                Every key you redeem or purchase on this portal writes directly to your RED-X Firebase account so your Android app unlocks automatically on next launch.
+              </p>
+              <button type="button" class="btn btn-primary" id="landingStartBtn">Sign In / Create Account</button>
+            </div>
+            <div class="card-muted">
+              <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                <span style="font-weight:700;color:#fff;">Supported Workflows</span>
+                <span class="badge badge-success">Live</span>
+              </div>
+              <div style="font-size:13px;color:var(--color-text-tertiary);line-height:1.7;">
+                • Deposit via bKash / Nagad / Rocket / USDT<br />
+                • Keep balance in Wallet &amp; buy keys later<br />
+                • Redeem existing <code>PPREDX-XXXX</code> keys<br />
+                • Self-service HWID reset &amp; APK download
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Frequently Asked Questions</h2>
+              <p class="section-subtitle">Quick answers about PP RED-X accounts, deposits, and keys.</p>
+            </div>
+          </div>
+          <div class="grid-2" id="landingFaqGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer style="border-top:1px solid var(--color-border-subtle);padding:28px 0;color:var(--color-text-tertiary);font-size:13px;">
+      <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <span>© 2026 PP RED-X OFFICIAL. Root Service • Non-Refundable Deposits.</span>
+        <div style="display:flex;gap:16px;align-items:center;">
+          <a href="#features" style="color:inherit;text-decoration:none;">Features</a>
+          <a href="#products" style="color:inherit;text-decoration:none;">Packages</a>
+          <a href="#faq" style="color:inherit;text-decoration:none;">FAQ</a>
+          <button type="button" class="btn btn-ghost btn-sm" id="footerTermsBtn" style="padding:2px 6px;font-size:13px;">Terms &amp; Conditions</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       AUTHENTICATED DASHBOARD VIEW
+       ===================================================================== -->
+  <div id="dashboardView" class="hidden">
+    <header class="dash-header">
+      <div class="dash-header-inner">
+        <div class="dash-header-left">
+          <button
+            type="button"
+            class="icon-btn"
+            id="openMobileMenuBtn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
+
+          <a href="#top" class="brand-mark" id="dashBrandBtn" style="margin-right:8px;">
+            <img src="assets/ic_pp_watermark.png" alt="PP RED-X OFFICIAL" style="width:32px;height:32px;border-radius:7px;object-fit:contain;background:#14161a;padding:2px;border:1px solid var(--color-border-amber);" />
+            <span style="font-size:15px;">PP RED-X OFFICIAL</span>
+          </a>
+
+          <nav class="primary-nav" aria-label="Primary navigation">
+            <button type="button" class="nav-tab is-active" data-route="profile">Profile</button>
+            <button type="button" class="nav-tab" data-route="add-credit">Add Credit</button>
+            <button type="button" class="nav-tab" data-route="store">Store</button>
+            <button type="button" class="nav-tab" data-route="downloads">Downloads</button>
+          </nav>
+        </div>
+
+        <div class="dash-header-right">
+          <div class="dropdown-wrap">
+            <button type="button" class="btn btn-secondary btn-sm" id="langBtn" aria-haspopup="true" aria-expanded="false">
+              <span id="langLabel">EN-US</span> ▾
+            </button>
+            <div class="dropdown-menu hidden" id="langMenu" role="menu">
+              <button type="button" class="dropdown-item" data-lang="EN-US">🇺🇸 English (EN-US)</button>
+              <button type="button" class="dropdown-item" data-lang="BN">🇧🇩 বাংলা (BN)</button>
+            </div>
+          </div>
+
+          <div class="dropdown-wrap">
+            <button type="button" class="icon-btn" id="notifBtn" aria-label="Notifications" aria-expanded="false">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </button>
+            <div class="dropdown-menu hidden" id="notifMenu" style="min-width:280px;">
+              <div style="padding:6px 10px;font-weight:700;color:#fff;border-bottom:1px solid var(--color-border-subtle);margin-bottom:6px;">
+                RED-X Updates
+              </div>
+              <div style="padding:8px 10px;font-size:13px;color:var(--color-text-tertiary);">
+                <div style="color:#fff;font-weight:600;">Full Offerwall Pass (৳200)</div>
+                <div>30-Day All-Games pass available in Store.</div>
+              </div>
+              <div style="padding:8px 10px;font-size:13px;color:var(--color-text-tertiary);">
+                <div style="color:#fff;font-weight:600;">Live IP &amp; HWID Spoof</div>
+                <div>Latest PP RED-X APK ready in Downloads.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wallet-pill">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+            <span id="walletBalanceDisplay">৳ 0.00</span>
+            <button type="button" class="wallet-add-btn" id="quickAddCreditBtn" aria-label="Add Credit">+</button>
+          </div>
+
+          <div class="dropdown-wrap">
+            <button type="button" class="avatar-btn" id="accountMenuBtn" aria-label="Open account menu" aria-expanded="false">
+              <span class="avatar-circle">
+                <span id="headerAvatarInitials">RX</span>
+                <span class="avatar-online"></span>
+              </span>
+              <span style="font-size:12px;color:var(--color-text-tertiary);">▾</span>
+            </button>
+            <div class="dropdown-menu hidden" id="accountMenu">
+              <div class="dropdown-header">
+                <span class="avatar-circle" id="dropdownAvatarInitials">RX</span>
+                <div style="overflow:hidden;">
+                  <div id="dropdownUsername" style="font-weight:700;color:#fff;font-size:14px;">User</div>
+                  <div id="dropdownEmail" style="font-size:12px;color:var(--color-text-tertiary);text-overflow:ellipsis;overflow:hidden;">user@example.com</div>
+                </div>
+              </div>
+              <button type="button" class="dropdown-item" data-route="profile">Profile</button>
+              <button type="button" class="dropdown-item" data-route="add-credit">Add Credit</button>
+              <button type="button" class="dropdown-item" data-route="payments">Payment History</button>
+              <button type="button" class="dropdown-item" data-route="store">Store</button>
+              <button type="button" class="dropdown-item" data-route="downloads">Downloads</button>
+              <button type="button" class="dropdown-item" data-route="roadmap">Roadmap</button>
+              <button type="button" class="dropdown-item" data-route="release-notes">Release Notes</button>
+              <div class="divider" style="margin:6px 0;"></div>
+              <button type="button" class="dropdown-item" id="goToLandingBtn">Landing Page</button>
+              <button type="button" class="dropdown-item danger" id="signOutBtn">Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="dash-main" id="dashContent"></main>
+
+    <!-- Floating Promo Pill -->
+    <div class="floating-promo" id="floatingPromo">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <div style="line-height:1.2;">
+        <div style="font-size:11px;font-weight:800;color:var(--color-accent-text);">PP RED-X PASS</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);">Single ৳200 • All ৳500</div>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="closePromoBtn" aria-label="Close promotions notice" style="padding:4px 8px;">✕</button>
+    </div>
+  </div>
+
+  <!-- Mobile / Side Navigation Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div class="mobile-drawer-panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <span class="brand-mark" style="gap:10px;">
+          <img src="assets/ic_pp_watermark.png" alt="PP RED-X OFFICIAL" style="width:36px;height:36px;border-radius:8px;object-fit:contain;background:#14161a;padding:3px;border:1px solid var(--color-border-amber);" />
+          <div style="line-height:1.1;">
+            <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;color:var(--color-text-tertiary);">PP RED-X</div>
+            <div style="font-size:16px;font-weight:800;color:#fff;">OFFICIAL</div>
+          </div>
+        </span>
+        <button type="button" class="icon-btn" id="closeMobileMenuBtn" aria-label="Close menu" style="border-color:var(--color-accent-primary);color:#fff;">✕</button>
+      </div>
+
+      <div class="drawer-section-label">Account Information</div>
+      <button type="button" class="drawer-link" data-route="profile">
+        <span class="drawer-link-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Profile</span>
+        </span>
+      </button>
+      <button type="button" class="drawer-link" data-route="payments">
+        <span class="drawer-link-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>History</span>
+        </span>
+        <span style="color:var(--color-text-muted);">›</span>
+      </button>
+
+      <div class="drawer-section-label">Platform</div>
+      <button type="button" class="drawer-link" data-route="downloads">
+        <span class="drawer-link-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Downloads</span>
+        </span>
+      </button>
+      <button type="button" class="drawer-link" data-route="add-credit">
+        <span class="drawer-link-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+          <span>Add Credit</span>
+        </span>
+      </button>
+      <button type="button" class="drawer-link" data-route="store">
+        <span class="drawer-link-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Store</span>
+        </span>
+      </button>
+      <button type="button" class="drawer-link" data-route="roadmap">
+        <span class="drawer-link-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span>Roadmap</span>
+        </span>
+      </button>
+      <button type="button" class="drawer-link" data-route="release-notes">
+        <span class="drawer-link-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>Release Notes</span>
+        </span>
+      </button>
+
+      <div class="drawer-section-label">Join Community</div>
+      <a href="https://t.me/ppredxoffical" target="_blank" rel="noopener" class="drawer-link">
+        <span class="drawer-link-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>Telegram Channel</span>
+        </span>
+        <span style="color:var(--color-text-muted);">→</span>
+      </a>
+      <a href="https://t.me/Blackmoney54" target="_blank" rel="noopener" class="drawer-link">
+        <span class="drawer-link-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          <span>Admin Support</span>
+        </span>
+        <span style="color:var(--color-text-muted);">→</span>
+      </a>
+      <button type="button" class="drawer-link" id="mobileLandingBtn" style="margin-top:6px;">
+        <span class="drawer-link-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span>Landing Page</span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Auth Modal (Sign In + Create Account synced with PP RED-X App) -->
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-dialog">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="assets/ic_pp_watermark.png" alt="PP RED-X" style="width:36px;height:36px;border-radius:8px;object-fit:contain;background:#14161a;padding:2px;" />
+          <div>
+            <h2 id="authModalTitle" class="card-title">PP RED-X Account</h2>
+            <p class="card-subtitle">Same account works on Web &amp; Android App.</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeAuthModalBtn" aria-label="Close sign in dialog">✕</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;">
+        <button type="button" class="btn btn-primary btn-sm" id="tabSignInBtn">Sign In</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="tabSignUpBtn">Create Account</button>
+      </div>
+
+      <form id="authForm" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="field hidden" id="authNameWrap">
+          <label class="field-label" for="loginName">Display Name</label>
+          <input class="input" id="loginName" type="text" placeholder="Your name or username" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="loginEmail">Email (App Account)</label>
+          <input class="input" id="loginEmail" type="email" placeholder="example@gmail.com" required />
+        </div>
+        <div class="field">
+          <label class="field-label" for="loginPassword">Password</label>
+          <input class="input" id="loginPassword" type="password" placeholder="Minimum 6 characters" required />
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--color-text-tertiary);cursor:pointer;">
+            <input type="checkbox" id="rememberMeCheck" checked style="accent-color:var(--color-accent-primary);width:15px;height:15px;" />
+            <span>Remember me</span>
+          </label>
+          <button type="button" id="forgotPassBtn" style="background:none;border:none;padding:0;font-size:13px;color:var(--color-accent-text);cursor:pointer;font-weight:600;">Forgot password?</button>
+        </div>
+        <div id="authErrorMsg" class="hidden" style="font-size:13px;color:var(--color-status-danger);background:var(--color-status-danger-tint);padding:8px 10px;border-radius:6px;"></div>
+        <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn">Sign In to Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Generic Dynamic Modal -->
+  <div id="appModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="appModalTitle">
+    <div class="modal-dialog" id="appModalBody"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
