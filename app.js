@@ -68,7 +68,10 @@
     penguinfrost: 'https://play-lh.googleusercontent.com/4Do5X8AFuGCXdAtiuerflpQATncSDVckL8ruMkc9UDlLgfllvgRPpfXT6q1xQY7Q8lzke8K7KtNDn5Lw9_9i=s0-br30',
     crazyaim: 'https://play-lh.googleusercontent.com/oo6ZewpoMFQ1WjIr6YwMPwLCMHJ6tVooTA2PilPh2X_222Xhgwy9x_d1w6VXjdeV2sYHSjKW51rV1KmG3iJULg=s0-br30',
     shootsnakes: 'https://play-lh.googleusercontent.com/6uYVn0rujHmfEp0AC4CjnVxsy1azv9jr0NtArR2Cjdb7rdDzf67wtgrHfOcCtDhm883Gj2WKWQr6C4C0jLLz=s0-br30',
-    wavehold: 'https://play-lh.googleusercontent.com/Ne8_xXmaULrG452Ee3hM0AK-FKFLG1KKnOtFJrgrG2jG6nAq3OiqPy6BrzJ6_JGq6TiyS41dOeA95VR8iTEJ=s0-br30'
+    wavehold: 'https://play-lh.googleusercontent.com/Ne8_xXmaULrG452Ee3hM0AK-FKFLG1KKnOtFJrgrG2jG6nAq3OiqPy6BrzJ6_JGq6TiyS41dOeA95VR8iTEJ=s0-br30',
+    rockethit: 'https://play-lh.googleusercontent.com/n5gJklRfyXYZJrMJtDTU6kJXRkqkECFO18OHNbHQmOd91zKh8pWtE2Yj_dqrLO4zb8pwnS3dQ9pFB2qxdT4asw=s0-br30',
+    pinjam: 'https://play-lh.googleusercontent.com/qIhh83groTtbcWonGkvaaerBPkQb7Z8l-qvqxSOVSGSMEZ7D8EX67UErKp2U2LOMXJjedhXEnidpzMqzqJXgxVw=s0-br30',
+    dragondown: 'https://play-lh.googleusercontent.com/4k3awXPyQfFPZF1DS3xB7Bv_ZmkqGYc_utRWB3fNsesWrP24-qsUiSyU8s_Ya3L1yK5OLgEcvOt_7ohQHllYjA=s0-br30'
   };
 
   function resolveBanner(key, text, icon) {
