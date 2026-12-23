@@ -372,6 +372,50 @@
       status: 'active',
       os: 'Android (Root)',
       plans: [{ days: 30, price: 200, label: '30 Days Single Game' }]
+    },
+    {
+      id: 'chaoscruiser',
+      name: 'Chaos Cruiser',
+      category: 'SINGLE GAME',
+      subtitle: 'Auto Coins • Fuel Lock • Boost • Level Bypass',
+      durationDays: 30,
+      priceBDT: 200,
+      status: 'active',
+      os: 'Android (Root)',
+      plans: [{ days: 30, price: 200, label: '30 Days Single Game' }]
+    },
+    {
+      id: 'cryptominer',
+      name: 'Crypto Miner Tycoon',
+      category: 'SINGLE GAME',
+      subtitle: 'Auto Coins • Gems • Surge • Level Bypass',
+      durationDays: 30,
+      priceBDT: 200,
+      status: 'active',
+      os: 'Android (Root)',
+      plans: [{ days: 30, price: 200, label: '30 Days Single Game' }]
+    },
+    {
+      id: 'pinjam',
+      name: 'Pin Jam',
+      category: 'SINGLE GAME',
+      subtitle: 'Auto Coins • Boosters • Stage Bypass • Auto-Tap',
+      durationDays: 30,
+      priceBDT: 200,
+      status: 'active',
+      os: 'Android (Root)',
+      plans: [{ days: 30, price: 200, label: '30 Days Single Game' }]
+    },
+    {
+      id: 'tiletriple',
+      name: 'Tile Triple Puzzle',
+      category: 'SINGLE GAME',
+      subtitle: '1-Tap Level Bypass • Ad-Free Win • Instant Complete',
+      durationDays: 30,
+      priceBDT: 200,
+      status: 'active',
+      os: 'Android (Root)',
+      plans: [{ days: 30, price: 200, label: '30 Days Single Game' }]
     }
   ];
 
@@ -692,6 +736,13 @@
                 ]
               : [{ days: 30, price: 200, label: '30 Days Single Game' }]
           });
+        });
+
+        DEFAULT_PRODUCTS.forEach((dp) => {
+          if (dp.id === 'all_offerwall') return;
+          if (!Object.prototype.hasOwnProperty.call(gamesRaw, dp.id)) {
+            list.push(dp);
+          }
         });
       }
 
