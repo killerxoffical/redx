@@ -57,7 +57,7 @@
   };
 
   const GAME_BANNER_MAP = {
-    all_offerwall: 'assets/hero_showcase.jpg',
+    all_offerwall: 'assets/all_games_banner.jpg',
     gossipharbor: 'https://play-lh.googleusercontent.com/UAlGNLgnQRVs-XrK_mUGJw1h_nlO1Ykv0jZK-YoRrRYIGIWmRdE_CCPB7U34jAiz4xLWUAqQ5Me7Daq7N_8=w1056',
     chaoscruiser: 'https://play-lh.googleusercontent.com/3--4_izQ1g31-LIswC7YpP7VDJhH4kO8J_-drQgUmMXRzm2N-bSctLvyPo4b0DG0ECfwrh4FLhwoWqBCkJUuSw=s0-br30',
     cryptominer: 'https://play-lh.googleusercontent.com/X0NnUrpw9J4btYf-3Ch_SzVTMa9hzYShIu0qz4g53HzgTG2XNBJmh4eKqwvmpxYHqur-Ry03RocklEyBpI2pefE=s0-br30',
@@ -1631,27 +1631,32 @@
     if (sf.sort === 'low') items.sort((a, b) => a.priceBDT - b.priceBDT);
     if (sf.sort === 'high') items.sort((a, b) => b.priceBDT - a.priceBDT);
 
+    const owCount = state.catalogProducts.filter((p) => p.category === 'SINGLE GAME' || p.category === 'ALL GAMES').length;
+    const lgCount = state.catalogProducts.filter((p) => p.category === 'LEAGUE HACK').length;
+
     root.innerHTML = `
       <div class="page-head">
         <div>
           <h1 class="page-title" style="display:flex;align-items:center;gap:10px;">${ICONS.store} PP RED-X Store</h1>
           <p class="page-subtitle">Buy Full Package or Single Game keys using your Wallet balance.</p>
         </div>
-        <span class="badge badge-accent">${state.catalogProducts.length} packages available</span>
+        <span class="badge badge-accent">${state.catalogProducts.length} products available</span>
       </div>
 
       <div class="grid-3" style="margin-bottom:22px;">
         <button type="button" class="category-banner ${sf.category === 'ALL' ? 'is-active' : ''}" data-cat="ALL">
           <div style="font-size:11px;font-weight:700;color:${sf.category === 'ALL' ? 'var(--color-accent-text)' : 'var(--color-text-tertiary)'};">CATEGORY</div>
           <div style="font-size:17px;font-weight:800;color:#fff;margin-top:4px;">ALL PACKAGES</div>
+          <div style="font-size:12px;color:var(--color-text-tertiary);margin-top:4px;">${state.catalogProducts.length} total items</div>
         </button>
 
         <button type="button" class="category-banner ${sf.category === 'SINGLE GAME' ? 'is-active' : ''}" data-cat="SINGLE GAME">
           <div style="font-size:11px;font-weight:700;color:${sf.category === 'SINGLE GAME' ? 'var(--color-accent-text)' : 'var(--color-text-tertiary)'};">OFFERWALL</div>
           <div style="font-size:17px;font-weight:800;color:#fff;margin-top:4px;display:flex;align-items:center;gap:8px;">
             <img src="assets/all_games_logo.png" alt="Offerwall Games" style="width:24px;height:24px;border-radius:6px;object-fit:cover;" />
-            <span>OFFERWALL GAMES (৳200 / ৳500)</span>
+            <span>OFFERWALL GAMES</span>
           </div>
+          <div style="font-size:12px;color:var(--color-text-tertiary);margin-top:4px;">${owCount} games available</div>
         </button>
 
         <button type="button" class="category-banner ${sf.category === 'LEAGUE HACK' ? 'is-active' : ''}" data-cat="LEAGUE HACK">
@@ -1660,6 +1665,7 @@
             <img src="assets/pp_logo.png" alt="Play Point" style="width:24px;height:24px;border-radius:6px;object-fit:contain;" />
             <span>PLAY POINT LEAGUE HACK</span>
           </div>
+          <div style="font-size:12px;color:var(--color-text-tertiary);margin-top:4px;">${lgCount} ${lgCount === 1 ? 'game' : 'games'} available</div>
         </button>
       </div>
 
