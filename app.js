@@ -11,6 +11,28 @@
   const ADMIN_TG_HANDLE = '@Blackmoney54';
   const ADMIN_TG_URL = 'https://t.me/Blackmoney54';
   const SESSION_KEY = 'pp_redx_web_session_v1';
+  const CATALOG_CACHE_KEY = 'pp_redx_catalog_cache_v1';
+  const GW_CACHE_KEY = 'pp_redx_gw_cache_v1';
+  const RL_KEY = 'pp_redx_rl_v1';
+  let userEventSource = null;
+
+  function checkClientRateLimit(action, maxAttempts = 5, windowSec = 120) {
+    try {
+      const all = JSON.parse(localStorage.getItem(RL_KEY) || '{}');
+      const now = Math.floor(Date.now() / 1000);
+      const list = (all[action] || []).filter((t) => now - t < windowSec);
+      if (list.length >= maxAttempts) {
+        const wait = Math.max(1, windowSec - (now - list[0]));
+        return { ok: false, waitSec: wait };
+      }
+      list.push(now);
+      all[action] = list;
+      localStorage.setItem(RL_KEY, JSON.stringify(all));
+      return { ok: true, waitSec: 0 };
+    } catch {
+      return { ok: true, waitSec: 0 };
+    }
+  }
 
   const ICONS = {
     key: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>',
@@ -478,6 +500,11 @@
     `);
     $('#forgotPassForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const rl = checkClientRateLimit('forgot_pw', 3, 180);
+      if (!rl.ok) {
+        showToast(`Too many reset requests. Wait ${rl.waitSec}s.`);
+        return;
+      }
       const email = $('#resetEmailInput').value.trim().toLowerCase();
       const btn = $('#sendResetBtn');
       btn.disabled = true;
@@ -522,8 +549,15 @@
     }
   }
 
-  async function loadPublicGatewayConfig() {
+  async function loadPublicGatewayConfig(force = false) {
     try {
+      if (!force) {
+        const cached = JSON.parse(sessionStorage.getItem(GW_CACHE_KEY) || 'null');
+        if (cached && Date.now() - cached.ts < 5 * 60 * 1000 && cached.numbers) {
+          state.gatewayNumbers = cached.numbers;
+          return;
+        }
+      }
       const res = await fetch(`${WORKER_API}/api/cache/public-data?_t=${Date.now()}`, { cache: 'no-store' });
       const data = await res.json();
       const cfg = data?.config || {};
@@ -532,6 +566,7 @@
         Nagad: cfg.nagadNumber || cfg.nagad || cfg.nagadNum || '',
         Rocket: cfg.rocketNumber || cfg.rocket || cfg.rocketNum || ''
       };
+      sessionStorage.setItem(GW_CACHE_KEY, JSON.stringify({ ts: Date.now(), numbers: state.gatewayNumbers }));
     } catch {
       // Ignore if offline
     }
@@ -590,8 +625,16 @@
     return res.json();
   }
 
-  async function syncCatalogFromFirebase() {
+  async function syncCatalogFromFirebase(force = false) {
     try {
+      if (!force) {
+        const cached = JSON.parse(sessionStorage.getItem(CATALOG_CACHE_KEY) || 'null');
+        if (cached && Date.now() - cached.ts < 5 * 60 * 1000 && Array.isArray(cached.products)) {
+          state.catalogProducts = cached.products;
+          state.appUpdate = cached.appUpdate || null;
+          return;
+        }
+      }
       const [gamesRaw, appUpdRaw] = await Promise.all([
         rtdb('/games', 'GET', null, Boolean(state.idToken)).catch(() => null),
         rtdb('/app_update', 'GET', null, Boolean(state.idToken)).catch(() => null)
@@ -643,8 +686,78 @@
       if (list.length > 1) {
         state.catalogProducts = list;
       }
+      sessionStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify({
+        ts: Date.now(),
+        products: state.catalogProducts,
+        appUpdate: state.appUpdate
+      }));
     } catch {
       // Keep fallback catalog if public read is restricted
+    }
+  }
+
+  async function pruneDeletedLicenses(uObj) {
+    const gl = uObj?.game_licenses;
+    if (!gl || typeof gl !== 'object') return uObj;
+    const entries = Object.entries(gl);
+    if (!entries.length) return uObj;
+
+    let changed = false;
+    const nextGl = { ...gl };
+    await Promise.all(entries.map(async ([gid, info]) => {
+      const key = String(info?.key || info?.license_key || '').trim();
+      if (!key || key === 'DIRECT-ACTIVATED') return;
+      try {
+        const licObj = await rtdb(`/licenses/${key}`, 'GET');
+        if (!licObj || typeof licObj !== 'object' || licObj.active === false) {
+          delete nextGl[gid];
+          changed = true;
+        }
+      } catch {
+        // Keep on transient network error
+      }
+    }));
+
+    if (changed) {
+      uObj.game_licenses = nextGl;
+      await rtdb(`/users/${state.uid}/game_licenses`, 'PUT', nextGl).catch(() => {});
+    }
+    return uObj;
+  }
+
+  function stopRealtimeUserStream() {
+    if (userEventSource) {
+      userEventSource.close();
+      userEventSource = null;
+    }
+  }
+
+  async function startRealtimeUserStream() {
+    stopRealtimeUserStream();
+    if (!state.authenticated || !state.uid || typeof EventSource === 'undefined') return;
+    try {
+      const tok = await ensureFreshToken();
+      const streamUrl = `${FB_DB_BASE}/users/${state.uid}.json?auth=${encodeURIComponent(tok)}`;
+      userEventSource = new EventSource(streamUrl);
+      const handleUpdate = async (e) => {
+        try {
+          const payload = JSON.parse(e.data || 'null');
+          if (!payload || payload.data === undefined) return;
+          if (payload.path === '/' && payload.data && typeof payload.data === 'object') {
+            state.userDoc = await pruneDeletedLicenses(payload.data);
+            syncShell();
+          } else if (state.userDoc) {
+            await syncUserDoc();
+            syncShell();
+          }
+        } catch {
+          // Ignore malformed keep-alive frames
+        }
+      };
+      userEventSource.addEventListener('put', handleUpdate);
+      userEventSource.addEventListener('patch', handleUpdate);
+    } catch {
+      // Fallback safely if EventSource fails
     }
   }
 
@@ -681,7 +794,7 @@
       }
       await rtdb(`/users/${state.uid}/last_login`, 'PUT', nowSec);
     }
-    state.userDoc = uObj;
+    state.userDoc = await pruneDeletedLicenses(uObj);
   }
 
   function getUserLicensesArray() {
@@ -1214,6 +1327,11 @@
 
     $('#redeemForm', root).addEventListener('submit', async (e) => {
       e.preventDefault();
+      const rl = checkClientRateLimit('redeem_key', 6, 120);
+      if (!rl.ok) {
+        showToast(`Too many redeem attempts. Wait ${rl.waitSec}s.`);
+        return;
+      }
       const key = redeemInput.value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
       if (!key) return;
       activateBtn.disabled = true;
@@ -1484,6 +1602,11 @@
         );
         if (alreadyUsedLocal) {
           showToast('This TrxID has already been used.');
+          return;
+        }
+        const rl = checkClientRateLimit('verify_deposit', 5, 120);
+        if (!rl.ok) {
+          showToast(`Too many deposit checks. Wait ${rl.waitSec}s.`);
           return;
         }
         const btn = $('#submitDepositBtn', root);
@@ -2074,6 +2197,14 @@
         errBox.classList.remove('hidden');
         return;
       }
+
+      const rl = checkClientRateLimit(`auth_${state.authMode}`, 6, 120);
+      if (!rl.ok) {
+        $('#authModal').classList.remove('hidden');
+        errBox.textContent = `Too many attempts. Please wait ${rl.waitSec} seconds.`;
+        errBox.classList.remove('hidden');
+        return;
+      }
       submitBtn.disabled = true;
       submitBtn.textContent = 'Connecting...';
 
@@ -2093,6 +2224,7 @@
         closeModal();
         showToast(state.authMode === 'signup' ? 'Account created! Ready for Web & App.' : 'Signed in to PP RED-X OFFICIAL!');
         syncShell();
+        startRealtimeUserStream();
       } catch (err) {
         $('#authModal').classList.remove('hidden');
         errBox.textContent = err.message;
@@ -2131,6 +2263,7 @@
       syncShell();
     });
     $('#signOutBtn').addEventListener('click', () => {
+      stopRealtimeUserStream();
       state.authenticated = false;
       state.view = 'landing';
       state.uid = '';
@@ -2210,7 +2343,17 @@
 
     renderLanding();
     syncShell();
+    startRealtimeUserStream();
     $('#splashScreen')?.classList.add('is-done');
+
+    document.addEventListener('visibilitychange', () => {
+      if (!state.authenticated) return;
+      if (document.visibilityState === 'hidden') {
+        stopRealtimeUserStream();
+      } else {
+        startRealtimeUserStream();
+      }
+    });
   }
 
   init();
