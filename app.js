@@ -1095,8 +1095,8 @@
                 const licIcon = getGameAssets(lic.gid, lic.product).icon;
                 return `
                 <tr>
-                  <td>
-                    <div style="display:flex;align-items:center;gap:10px;">
+                  <td data-label="Product">
+                    <div style="display:flex;align-items:center;gap:10px;text-align:left;">
                       <img src="${licIcon}" alt="${lic.product}" style="width:32px;height:32px;border-radius:8px;object-fit:cover;border:1px solid var(--color-border-pill);flex-shrink:0;" />
                       <div>
                         <div style="font-weight:700;color:#fff;">${lic.product}</div>
@@ -1104,20 +1104,20 @@
                       </div>
                     </div>
                   </td>
-                  <td>
+                  <td data-label="License Key">
                     <div style="display:inline-flex;align-items:center;gap:8px;">
-                      <code style="background:var(--color-surface-muted);padding:4px 8px;border-radius:6px;border:1px solid var(--color-border-input);color:#fff;">${lic.key}</code>
+                      <code style="background:var(--color-surface-muted);padding:4px 8px;border-radius:6px;border:1px solid var(--color-border-input);color:#fff;white-space:nowrap;">${lic.key}</code>
                       <button type="button" class="btn btn-secondary btn-sm copy-lic-btn" data-key="${lic.key}">Copy</button>
                     </div>
                   </td>
-                  <td><span style="display:inline-flex;align-items:center;gap:6px;">${ICONS.phone} ${lic.device}</span></td>
-                  <td><span style="display:inline-flex;align-items:center;gap:6px;">${ICONS.clock} ${lic.validity}</span></td>
-                  <td>
+                  <td data-label="Device"><span style="display:inline-flex;align-items:center;gap:6px;">${ICONS.phone} ${lic.device}</span></td>
+                  <td data-label="Validity"><span style="display:inline-flex;align-items:center;gap:6px;">${ICONS.clock} ${lic.validity}</span></td>
+                  <td data-label="Status">
                     <span class="badge ${lic.status === 'Active' ? 'badge-success' : 'badge-danger'}">
                       ● ${lic.status}
                     </span>
                   </td>
-                  <td>
+                  <td data-label="Actions">
                     <button type="button" class="btn btn-outline-accent btn-sm" onclick="window.__goDownloads()">Open App / Downloads</button>
                   </td>
                 </tr>
@@ -1599,13 +1599,13 @@
                 <tr><td colspan="7" style="text-align:center;color:var(--color-text-tertiary);padding:24px;">No transactions found.</td></tr>
               ` : filtered.slice(0, f.pageSize).map((p) => `
                 <tr>
-                  <td><strong>${p.id}</strong></td>
-                  <td>${p.type}</td>
-                  <td>${p.method}</td>
-                  <td><strong>${formatBDT(p.amount)}</strong></td>
-                  <td><code>${p.ref}</code></td>
-                  <td>${p.date}</td>
-                  <td>
+                  <td data-label="ID"><strong>${p.id}</strong></td>
+                  <td data-label="Type">${p.type}</td>
+                  <td data-label="Method">${p.method}</td>
+                  <td data-label="Amount"><strong>${formatBDT(p.amount)}</strong></td>
+                  <td data-label="TrxID / Key"><code>${p.ref}</code></td>
+                  <td data-label="Date">${p.date}</td>
+                  <td data-label="Status">
                     <span class="badge ${p.status === 'Confirmed' ? 'badge-success' : p.status === 'PENDING' ? 'badge-warning' : 'badge-danger'}">
                       ${p.status}
                     </span>
