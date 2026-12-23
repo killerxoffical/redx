@@ -1666,7 +1666,7 @@
           <div class="cat-eyebrow" style="font-size:11px;font-weight:700;color:${sf.category === 'SINGLE GAME' ? 'var(--color-accent-text)' : 'var(--color-text-tertiary)'};">OFFERWALL</div>
           <div class="cat-title" style="font-size:17px;font-weight:800;color:#fff;margin-top:4px;display:flex;align-items:center;gap:8px;">
             <img src="assets/all_games_logo.png" alt="Offerwall Games" style="width:22px;height:22px;border-radius:6px;object-fit:cover;flex-shrink:0;" />
-            <span>OFFERWALL GAMES</span>
+            <span>OFFERWALL GAMES HACK</span>
           </div>
           <div class="cat-count" style="font-size:12px;color:var(--color-text-tertiary);margin-top:4px;">${owCount} games available</div>
         </button>
@@ -1675,7 +1675,7 @@
           <div class="cat-eyebrow" style="font-size:11px;font-weight:700;color:${sf.category === 'LEAGUE HACK' ? 'var(--color-accent-text)' : 'var(--color-text-tertiary)'};">LEAGUE</div>
           <div class="cat-title" style="font-size:17px;font-weight:800;color:#fff;margin-top:4px;display:flex;align-items:center;gap:8px;">
             <img src="assets/pp_logo.png" alt="Play Point" style="width:22px;height:22px;border-radius:6px;object-fit:contain;flex-shrink:0;" />
-            <span>PLAY POINT LEAGUE</span>
+            <span>PLAY POINT LEAGUE HACK</span>
           </div>
           <div class="cat-count" style="font-size:12px;color:var(--color-text-tertiary);margin-top:4px;">${lgCount} ${lgCount === 1 ? 'game' : 'games'} available</div>
         </button>
