@@ -2081,34 +2081,32 @@
     root.innerHTML = `
       <div class="page-head">
         <div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-            <button type="button" class="btn btn-secondary btn-sm" id="backOtherAppsBtn">← Back to store</button>
-            <button type="button" class="btn btn-outline-accent btn-sm" id="shareOtherAppBtn">🔗 Share Link</button>
-          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="backOtherAppsBtn" style="margin-bottom:10px;">← Back to store</button>
           <div style="font-size:12px;color:var(--color-text-tertiary);">Store / OTHER APPS / ${escHtml(a.name || 'App')}</div>
           <h1 class="page-title" style="margin-top:6px;">${escHtml(a.name || 'App')}</h1>
         </div>
         ${a.category ? `<span class="badge badge-accent">${escHtml(a.category)}</span>` : ''}
       </div>
 
-      <div class="card" style="display:flex;flex-direction:column;gap:20px;margin-bottom:18px;">
-        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between;">
-          <div style="display:flex;align-items:center;gap:16px;min-width:0;flex:1;">
-            <img src="${escHtml(a.logo_url || 'assets/ic_pp_watermark.png')}" alt="${escHtml(a.name)}" style="width:76px;height:76px;border-radius:18px;object-fit:cover;background:#11151a;border:1px solid var(--color-border-subtle);flex-shrink:0;" onerror="this.src='assets/ic_pp_watermark.png'" />
+      <div class="card" style="margin-bottom:18px;">
+        <div class="other-app-hero">
+          <div class="other-app-hero-main">
+            <img src="${escHtml(a.logo_url || 'assets/ic_pp_watermark.png')}" alt="${escHtml(a.name)}" class="other-app-hero-icon" onerror="this.src='assets/ic_pp_watermark.png'" />
             <div style="min-width:0;flex:1;">
-              <div style="font-size:22px;font-weight:800;color:#fff;line-height:1.2;">${escHtml(a.name || 'App')}</div>
-              ${a.package_name ? `<div style="font-size:12px;color:var(--color-text-tertiary);margin-top:4px;">${escHtml(a.package_name)}</div>` : ''}
-              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+              <div style="font-size:20px;font-weight:800;color:#fff;line-height:1.25;word-break:break-word;">${escHtml(a.name || 'App')}</div>
+              ${a.package_name ? `<div style="font-size:12px;color:var(--color-text-tertiary);margin-top:3px;word-break:break-all;">${escHtml(a.package_name)}</div>` : ''}
+              <div class="other-app-hero-badges">
                 ${a.category ? `<span class="badge">${escHtml(a.category)}</span>` : ''}
                 ${a.version ? `<span class="badge badge-accent">${escHtml(a.version)}</span>` : ''}
                 ${a.size ? `<span class="badge">${escHtml(a.size)}</span>` : ''}
               </div>
             </div>
           </div>
-          <div style="min-width:210px;">
+          <div class="other-app-actions">
             ${hasUrl
-              ? `<a href="${escHtml(a.download_url)}" target="_blank" rel="noopener" class="btn btn-primary btn-block" style="text-align:center;text-decoration:none;padding:12px 20px;font-size:15px;">⬇ Download APK</a>`
+              ? `<a href="${escHtml(a.download_url)}" target="_blank" rel="noopener" class="btn btn-primary btn-block" style="text-align:center;text-decoration:none;padding:12px 18px;font-size:15px;">⬇ Download APK</a>`
               : `<button type="button" class="btn btn-secondary btn-block" id="noApkBtn">Download Unavailable</button>`}
+            <button type="button" class="btn btn-secondary btn-block" id="shareOtherAppBtn">🔗 Copy Share Link</button>
           </div>
         </div>
       </div>
@@ -2122,7 +2120,7 @@
         </div>
       ` : ''}
 
-      <div class="grid-2" style="grid-template-columns:1.25fr 0.75fr;">
+      <div class="other-app-info-grid">
         <div class="card">
           <h2 class="card-title" style="margin-bottom:10px;">About this app</h2>
           <p style="margin:0;font-size:14px;color:var(--color-text-secondary);line-height:1.65;white-space:pre-line;">${escHtml(a.description || `${a.name || 'This app'} is available for Android devices.`)}</p>
@@ -2162,10 +2160,7 @@
     root.innerHTML = `
       <div class="page-head">
         <div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-            <button type="button" class="btn btn-secondary btn-sm" id="backStoreBtn">← Back to store</button>
-            <button type="button" class="btn btn-outline-accent btn-sm" id="shareProductBtn">🔗 Share Link</button>
-          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="backStoreBtn" style="margin-bottom:10px;">← Back to store</button>
           <div style="font-size:12px;color:var(--color-text-tertiary);">Store / ${p.category} / ${p.name}</div>
           <h1 class="page-title" style="margin-top:6px;">${p.name}</h1>
         </div>
@@ -2231,6 +2226,9 @@
               BUY KEY WITH WALLET (${formatBDT(activePlan.price)})
             </button>
           `}
+          <button type="button" class="btn btn-secondary btn-block" id="shareProductBtn" style="margin-top:10px;">
+            🔗 Copy Share Link
+          </button>
         </aside>
       </div>
     `;

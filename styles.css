@@ -1547,3 +1547,68 @@ button, input, select, textarea, a {
     display: none;
   }
 }
+
+.other-app-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.other-app-hero-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  flex: 1;
+}
+
+.other-app-hero-icon {
+  width: 76px;
+  height: 76px;
+  border-radius: 18px;
+  object-fit: cover;
+  background: #11151a;
+  border: 1px solid var(--color-border-subtle);
+  flex-shrink: 0;
+}
+
+.other-app-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.other-app-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 230px;
+  flex-shrink: 0;
+}
+
+.other-app-info-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 18px;
+}
+
+@media (max-width: 720px) {
+  .other-app-hero {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .other-app-hero-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 16px;
+  }
+  .other-app-actions {
+    width: 100%;
+  }
+  .other-app-info-grid {
+    grid-template-columns: 1fr;
+  }
+}
