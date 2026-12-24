@@ -1028,6 +1028,7 @@
       case 'payments': renderPayments(root); break;
       case 'store': renderStore(root); break;
       case 'store-detail': renderStoreDetail(root); break;
+      case 'other-apps': renderOtherApps(root); break;
       case 'downloads': renderDownloads(root); break;
       case 'download-category': renderDownloadCategory(root); break;
       case 'roadmap': renderRoadmap(root); break;
@@ -2029,54 +2030,24 @@
         const curBal = Number(u.wallet_balance_bdt || 0);
         if (curBal < activePlan.price) throw new Error('Insufficient wallet balance.');
 
-        const nowSec = Math.floor(Date.now() / 1000);
-        const newKey = generateSecureKey();
-        const expiresAt = nowSec + activePlan.days * 86400;
-        const newBal = Number((curBal - activePlan.price).toFixed(2));
-
-        // 1. Best-effort write to /licenses/{newKey} (may be restricted by RTDB rules for non-admin users)
-        await rtdb(`/licenses/${newKey}`, 'PUT', {
-          key: newKey,
-          active: true,
-          redeemed: true,
-          redeemed_by: state.uid,
-          redeemed_email: u.email || '',
-          redeemed_at: nowSec,
-          max_devices: 1,
-          used_devices: {
-            [state.uid]: { uid: state.uid, email: u.email || '', redeemed_at: nowSec }
-          },
-          duration_days: activePlan.days,
-          allowed_games: p.id === 'all_offerwall' ? ['all_offerwall'] : [p.id],
-          note: `Web Store Purchase (${p.name})`
-        }).catch(() => {});
-
-        // 2. Activate in /users/{uid}/game_licenses/{p.id}
-        const nextGl = {
-          ...(u.game_licenses || {}),
-          [p.id]: {
-            key: newKey,
-            activated_at: nowSec,
-            expires_at: expiresAt,
-            duration_days: activePlan.days,
-            source: 'web_wallet'
-          }
-        };
-        await rtdb(`/users/${state.uid}/game_licenses`, 'PUT', nextGl);
-        await rtdb(`/users/${state.uid}/wallet_balance_bdt`, 'PUT', newBal);
-
-        // 3. Log in wallet_history
-        const purId = `PUR_${Date.now()}`;
-        await rtdb(`/users/${state.uid}/wallet_history/${purId}`, 'PUT', {
-          id: purId,
-          item: p.name,
-          license_key: newKey,
-          amount: activePlan.price,
-          created_at: nowSec
+        const res = await fetch('https://pp-mod-auto-quest.onrender.com/api/redx/buy-key', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            idToken: state.idToken,
+            productId: p.id,
+            productName: p.name,
+            days: activePlan.days,
+            priceBDT: activePlan.price
+          })
         });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) {
+          throw new Error((data && data.error) || 'Purchase failed. Please try again.');
+        }
 
         await syncUserDoc();
-        showToast(`Purchased! Key ${newKey} activated on your account.`);
+        showToast(`Purchased! Key ${data.key} activated on your account.`);
         navigate('profile');
       } catch (err) {
         showToast(err.message);
@@ -2106,6 +2077,67 @@
       detail: 'Use the built-in Hardware ID Spoof and Live IP indicator inside PP RED-X before starting a fresh offerwall run.'
     });
     return list;
+  }
+
+  function renderOtherApps(root) {
+    const rawMap = (state.appUpdate && state.appUpdate.other_apps) || {};
+    let apps = Object.values(rawMap).filter((a) => a && a.enabled !== false);
+    if (!apps.length) {
+      apps = [
+        {
+          id: 'quantix_ai',
+          name: 'QUANTIX AI',
+          category: 'AI Tool • Free',
+          version: 'v1.2.0',
+          size: '17.6 MB',
+          description: 'QUANTIX AI — Free AI Assistant App. Direct R2 Download.',
+          logo_url: 'https://pub-4c6b2dbf3a0c4862a8964b1546de6283.r2.dev/pp_other_apps/quantix_ai_logo.webp',
+          download_url: 'https://pub-4c6b2dbf3a0c4862a8964b1546de6283.r2.dev/pp_other_apps/QUANTIX_AI_v1.2.0.apk',
+          screenshots: []
+        }
+      ];
+    }
+
+    root.innerHTML = `
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Other Apps (Free)</h1>
+          <p class="page-subtitle">Download verified free apps &amp; tools directly from our R2 CDN.</p>
+        </div>
+        <span class="badge badge-success">${apps.length} Free App${apps.length > 1 ? 's' : ''}</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;">
+        ${apps.map((a) => {
+          const ssList = Array.isArray(a.screenshots) ? a.screenshots.filter(Boolean) : [];
+          return `
+            <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <img src="${escHtml(a.logo_url || 'assets/ic_pp_watermark.png')}" alt="${escHtml(a.name)}" style="width:58px;height:58px;border-radius:14px;object-fit:cover;background:#11151a;border:1px solid var(--color-border-subtle);flex-shrink:0;" onerror="this.src='assets/ic_pp_watermark.png'" />
+                <div style="min-width:0;flex:1;">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <strong style="font-size:16px;color:#fff;">${escHtml(a.name || 'Free App')}</strong>
+                    <span class="badge badge-success">FREE</span>
+                  </div>
+                  <div style="font-size:12px;color:var(--color-text-muted);margin-top:3px;">
+                    ${escHtml(a.category || 'Free App')}${a.version ? ' • ' + escHtml(a.version) : ''}${a.size ? ' • ' + escHtml(a.size) : ''}
+                  </div>
+                </div>
+              </div>
+              ${a.description ? `<p style="margin:0;font-size:13px;color:var(--color-text-secondary);line-height:1.5;">${escHtml(a.description)}</p>` : ''}
+              ${ssList.length ? `
+                <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;">
+                  ${ssList.map((ss) => `<img src="${escHtml(ss)}" alt="Screenshot" style="height:175px;width:auto;border-radius:10px;border:1px solid var(--color-border-subtle);object-fit:cover;flex-shrink:0;" />`).join('')}
+                </div>
+              ` : ''}
+              <a href="${escHtml(a.download_url || '#')}" target="_blank" rel="noopener" class="btn btn-primary btn-block" style="margin-top:auto;text-align:center;text-decoration:none;background:linear-gradient(135deg,#10b981,#059669);border-color:#059669;color:#fff;font-weight:800;">
+                ⬇ Download Free APK
+              </a>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
   }
 
   /* ========================================================================
