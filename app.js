@@ -1537,47 +1537,16 @@
       activateBtn.disabled = true;
       activateBtn.textContent = 'Activating...';
       try {
-        const lic = await rtdb(`/licenses/${key}`, 'GET');
-        if (!lic || typeof lic !== 'object') {
-          throw new Error('Redeem key not found. Check your code.');
-        }
-        if (lic.active === false) {
-          throw new Error('This license key has been disabled.');
-        }
-        const usedMap = lic.used_devices || {};
-        const maxDev = Math.max(1, Number(lic.max_devices || 1));
-        const usedByOther = lic.redeemed === true && lic.redeemed_by && lic.redeemed_by !== state.uid && maxDev <= 1;
-        if (usedByOther || (lic.redeemed && Object.keys(usedMap).length >= maxDev && !usedMap[state.uid])) {
-          throw new Error('This key has already been redeemed by another account.');
-        }
-
-        const nowSec = Math.floor(Date.now() / 1000);
-        const days = Number(lic.duration_days || 30);
-        const expiresAt = days > 0 ? nowSec + days * 86400 : 0;
-        const allowed = Array.isArray(lic.allowed_games)
-          ? lic.allowed_games
-          : String(lic.allowed_games || 'all_offerwall').split(',').map((s) => s.trim()).filter(Boolean);
-
-        const nextGameLicenses = { ...(u.game_licenses || {}) };
-        allowed.forEach((gid) => {
-          nextGameLicenses[gid] = {
-            key,
-            activated_at: nowSec,
-            expires_at: expiresAt,
-            duration_days: days
-          };
+        await ensureFreshToken();
+        const res = await fetch('https://pp-mod-auto-quest.onrender.com/api/redx/redeem-key', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ idToken: state.idToken, key })
         });
-
-        await rtdb(`/licenses/${key}/redeemed`, 'PUT', true);
-        await rtdb(`/licenses/${key}/redeemed_by`, 'PUT', state.uid);
-        await rtdb(`/licenses/${key}/redeemed_email`, 'PUT', u.email || '');
-        await rtdb(`/licenses/${key}/redeemed_at`, 'PUT', nowSec);
-        await rtdb(`/licenses/${key}/used_devices/${state.uid}`, 'PUT', {
-          uid: state.uid,
-          email: u.email || '',
-          redeemed_at: nowSec
-        });
-        await rtdb(`/users/${state.uid}/game_licenses`, 'PUT', nextGameLicenses);
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) {
+          throw new Error((data && data.error) || 'Redeem failed. Please try again.');
+        }
 
         state.redeemDraft = '';
         await syncUserDoc();
