@@ -860,6 +860,21 @@
     state.userDoc = await pruneDeletedLicenses(uObj);
   }
 
+  let licenseCountdownTimer = null;
+
+  function formatRemainingDHMS(expSec) {
+    const exp = Number(expSec || 0);
+    if (exp === 0) return 'Lifetime';
+    const diff = exp - Math.floor(Date.now() / 1000);
+    if (diff <= 0) return 'Expired';
+    const d = Math.floor(diff / 86400);
+    const h = Math.floor((diff % 86400) / 3600);
+    const m = Math.floor((diff % 3600) / 60);
+    const s = diff % 60;
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
+  }
+
   function getUserLicensesArray() {
     const gl = state.userDoc?.game_licenses || {};
     return Object.entries(gl).map(([gid, info]) => {
@@ -867,13 +882,13 @@
       const exp = Number(info?.expires_at || 0);
       const nowSec = Math.floor(Date.now() / 1000);
       const active = exp === 0 || exp > nowSec;
-      const daysLeft = exp === 0 ? 'Lifetime' : active ? `${Math.max(1, Math.ceil((exp - nowSec) / 86400))} days left` : 'Expired';
       return {
         gid,
         product: gid === 'all_offerwall' || gid === 'all' ? 'FULL OFFERWALL PACKAGE' : (prod?.name || gid.toUpperCase()),
         key: info?.key || info?.license_key || 'DIRECT-ACTIVATED',
         device: state.userDoc?.device_model || (state.userDoc?.bound_device_id ? 'Android Device' : 'Unbound'),
-        validity: daysLeft,
+        expiresAt: exp,
+        validity: formatRemainingDHMS(exp),
         status: active ? 'Active' : 'Expired'
       };
     });
@@ -1370,7 +1385,7 @@
                     </div>
                   </td>
                   <td data-label="Device"><span style="display:inline-flex;align-items:center;gap:6px;">${ICONS.phone} ${lic.device}</span></td>
-                  <td data-label="Validity"><span style="display:inline-flex;align-items:center;gap:6px;">${ICONS.clock} ${lic.validity}</span></td>
+                  <td data-label="Validity"><span style="display:inline-flex;align-items:center;gap:6px;">${ICONS.clock} <span class="lic-countdown" data-exp="${lic.expiresAt}" style="font-variant-numeric:tabular-nums;">${lic.validity}</span></span></td>
                   <td data-label="Status">
                     <span class="badge ${lic.status === 'Active' ? 'badge-success' : 'badge-danger'}">
                       ● ${lic.status}
@@ -1467,6 +1482,28 @@
 
     const redeemInput = $('#redeemKeyInput', root);
     const activateBtn = $('#activateProductBtn', root);
+    if (state.pendingRedeemKey) {
+      redeemInput.value = state.pendingRedeemKey;
+      state.pendingRedeemKey = '';
+      activateBtn.disabled = redeemInput.value.trim().length < 4;
+    }
+    if (licenseCountdownTimer) {
+      clearInterval(licenseCountdownTimer);
+      licenseCountdownTimer = null;
+    }
+    const tickCountdowns = () => {
+      const nodes = $$('.lic-countdown[data-exp]', root);
+      if (!nodes.length || !document.body.contains(root)) {
+        if (licenseCountdownTimer) { clearInterval(licenseCountdownTimer); licenseCountdownTimer = null; }
+        return;
+      }
+      nodes.forEach((el) => {
+        el.textContent = formatRemainingDHMS(el.dataset.exp);
+      });
+    };
+    if ($$('.lic-countdown[data-exp]', root).length) {
+      licenseCountdownTimer = setInterval(tickCountdowns, 1000);
+    }
     redeemInput.addEventListener('input', () => {
       activateBtn.disabled = redeemInput.value.trim().length < 4;
     });
@@ -1875,7 +1912,12 @@
                   <td data-label="Type">${p.type}</td>
                   <td data-label="Method">${p.method}</td>
                   <td data-label="Amount"><strong>${formatBDT(p.amount)}</strong></td>
-                  <td data-label="TrxID / Key"><code>${p.ref}</code></td>
+                  <td data-label="TrxID / Key">
+                    <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <code>${escHtml(p.ref)}</code>
+                      ${p.type === 'Purchase' && p.ref && p.ref !== '—' ? `<button type="button" class="btn btn-secondary btn-sm copy-hist-key-btn" data-key="${escHtml(p.ref)}" style="padding:2px 8px;font-size:11px;">Copy</button>` : ''}
+                    </div>
+                  </td>
                   <td data-label="Date">${p.date}</td>
                   <td data-label="Status">
                     <span class="badge ${p.status === 'Confirmed' ? 'badge-success' : p.status === 'PENDING' ? 'badge-warning' : 'badge-danger'}">
@@ -1891,6 +1933,12 @@
     `;
 
     $('#backToTopupBtn', root).addEventListener('click', () => navigate('add-credit'));
+    $$('.copy-hist-key-btn', root).forEach((b) => {
+      b.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(b.dataset.key); } catch {}
+        showToast(`Copied ${b.dataset.key}`);
+      });
+    });
     $('#fMethod', root).addEventListener('change', (e) => { f.method = e.target.value; renderPayments(root); });
     $('#fStatus', root).addEventListener('change', (e) => { f.status = e.target.value; renderPayments(root); });
     $('#fSearch', root).addEventListener('input', (e) => { f.search = e.target.value; renderPayments(root); });
@@ -2280,8 +2328,42 @@
         }
 
         await syncUserDoc();
-        showToast(`Purchased! Key ${data.key} activated on your account.`);
-        navigate('profile');
+        btn.disabled = false;
+        btn.textContent = `BUY KEY WITH WALLET (${formatBDT(activePlan.price)})`;
+
+        openModal('Key Purchased! 🎉', `
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <p style="margin:0;color:var(--color-text-secondary);font-size:14px;line-height:1.5;">
+              Your license key for <strong style="color:#fff;">${escHtml(p.name)}</strong> (${activePlan.days} Days) is ready. It is also saved in your <strong style="color:#fff;">Purchase History</strong>.
+            </p>
+            <div style="background:#0f1419;border:1px solid var(--color-border-amber);border-radius:12px;padding:14px;text-align:center;">
+              <div style="font-size:11px;font-weight:700;color:var(--color-accent-text);text-transform:uppercase;letter-spacing:0.06em;">Your License Key</div>
+              <div style="font-size:20px;font-weight:800;color:#fff;letter-spacing:0.05em;margin:6px 0 10px;word-break:break-all;">${escHtml(data.key)}</div>
+              <button type="button" class="btn btn-secondary btn-sm" id="popupCopyKeyBtn">📋 Copy Key</button>
+            </div>
+            <p style="margin:0;font-size:12px;color:var(--color-text-tertiary);line-height:1.5;">
+              Redeem this key in your Profile or inside the PP RED-X Android App to start your validity timer.
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" style="flex:1;" id="popupRedeemNowBtn">Redeem Now →</button>
+              <button type="button" class="btn btn-secondary" style="flex:1;" id="popupHistoryBtn">View History</button>
+            </div>
+          </div>
+        `);
+
+        $('#popupCopyKeyBtn')?.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(data.key); } catch {}
+          showToast(`Copied ${data.key}`);
+        });
+        $('#popupRedeemNowBtn')?.addEventListener('click', () => {
+          closeModal();
+          state.pendingRedeemKey = data.key;
+          navigate('profile');
+        });
+        $('#popupHistoryBtn')?.addEventListener('click', () => {
+          closeModal();
+          navigate('payments');
+        });
       } catch (err) {
         showToast(err.message);
         btn.disabled = false;
