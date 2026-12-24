@@ -70,7 +70,7 @@
     grabatoy: 'assets/ic_g_gt.png',
     wildfish: 'assets/ic_g_wf.png',
     rockethit: 'assets/ic_g_rh.png',
-    potionsort: 'assets/ic_g_bs.png',
+    potionsort: 'assets/ic_g_ps.png',
     pinjam: 'assets/ic_g_pin.png',
     pinpull: 'assets/ic_g_pin.png',
     colorcube: 'assets/ic_g_cc.png',
