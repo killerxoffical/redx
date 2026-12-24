@@ -995,10 +995,91 @@
     renderRoute();
   }
 
+  function parseDeepLinkFromUrl() {
+    try {
+      const hash = String(window.location.hash || '').replace(/^#/, '');
+      const search = String(window.location.search || '').replace(/^\?/, '');
+      const params = new URLSearchParams(hash.includes('=') ? hash : search);
+      const pid = params.get('product');
+      if (pid) return { type: 'product', id: pid };
+      const aid = params.get('app');
+      if (aid) return { type: 'app', id: aid };
+    } catch {}
+    return null;
+  }
+
+  function getShareUrl(type, id) {
+    return `${window.location.origin}${window.location.pathname}#${type}=${encodeURIComponent(id)}`;
+  }
+
+  async function copyShareLink(type, id) {
+    const url = getShareUrl(type, id);
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      showToast('Share link copied! Recipients go straight here after login.');
+    } catch {
+      showToast(url);
+    }
+  }
+
+  function updateUrlHashForRoute() {
+    try {
+      if (state.view === 'dashboard' && state.route === 'store-detail' && state.selectedProductId) {
+        history.replaceState(null, '', `#product=${encodeURIComponent(state.selectedProductId)}`);
+      } else if (state.view === 'dashboard' && state.route === 'other-app-detail' && state.selectedOtherAppId) {
+        history.replaceState(null, '', `#app=${encodeURIComponent(state.selectedOtherAppId)}`);
+      } else if (window.location.hash && (window.location.hash.startsWith('#product=') || window.location.hash.startsWith('#app='))) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    } catch {}
+  }
+
+  function applyDeepLink(link) {
+    if (!link) return false;
+    state.pendingDeepLink = null;
+    if (link.type === 'product') {
+      const prod = state.catalogProducts.find((x) => x.id === link.id);
+      if (prod) {
+        state.selectedProductId = prod.id;
+        state.productConfig.days = prod.plans?.[0]?.days || 30;
+        navigate('store-detail');
+        return true;
+      }
+      state.storeFilter.category = 'ALL';
+      navigate('store');
+      return true;
+    }
+    if (link.type === 'app') {
+      const apps = getOtherAppsList();
+      const found = apps.find((x) => (x.id || x.name) === link.id);
+      if (found) {
+        state.selectedOtherAppId = found.id || found.name;
+        navigate('other-app-detail');
+        return true;
+      }
+      state.storeFilter.category = 'OTHER APPS';
+      navigate('store');
+      return true;
+    }
+    return false;
+  }
+
   function navigate(route) {
     state.view = 'dashboard';
     state.route = route;
     saveSession();
+    updateUrlHashForRoute();
     closeAllDropdowns();
     $('#mobileDrawer').classList.add('hidden');
     syncShell();
@@ -2000,7 +2081,10 @@
     root.innerHTML = `
       <div class="page-head">
         <div>
-          <button type="button" class="btn btn-secondary btn-sm" id="backOtherAppsBtn" style="margin-bottom:10px;">← Back to store</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="backOtherAppsBtn">← Back to store</button>
+            <button type="button" class="btn btn-outline-accent btn-sm" id="shareOtherAppBtn">🔗 Share Link</button>
+          </div>
           <div style="font-size:12px;color:var(--color-text-tertiary);">Store / OTHER APPS / ${escHtml(a.name || 'App')}</div>
           <h1 class="page-title" style="margin-top:6px;">${escHtml(a.name || 'App')}</h1>
         </div>
@@ -2060,6 +2144,7 @@
       state.storeFilter.category = 'OTHER APPS';
       navigate('store');
     });
+    $('#shareOtherAppBtn', root)?.addEventListener('click', () => copyShareLink('app', a.id || a.name));
     $('#noApkBtn', root)?.addEventListener('click', () => showToast('Download link not configured yet.'));
     $$('.other-app-ss-img', root).forEach((img) => {
       img.addEventListener('click', () => {
@@ -2077,7 +2162,10 @@
     root.innerHTML = `
       <div class="page-head">
         <div>
-          <button type="button" class="btn btn-secondary btn-sm" id="backStoreBtn" style="margin-bottom:10px;">← Back to store</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="backStoreBtn">← Back to store</button>
+            <button type="button" class="btn btn-outline-accent btn-sm" id="shareProductBtn">🔗 Share Link</button>
+          </div>
           <div style="font-size:12px;color:var(--color-text-tertiary);">Store / ${p.category} / ${p.name}</div>
           <h1 class="page-title" style="margin-top:6px;">${p.name}</h1>
         </div>
@@ -2148,6 +2236,7 @@
     `;
 
     $('#backStoreBtn', root).addEventListener('click', () => navigate('store'));
+    $('#shareProductBtn', root)?.addEventListener('click', () => copyShareLink('product', p.id));
     $$('.feat-detail-btn', root).forEach((b) => {
       b.addEventListener('click', () => {
         const feats = getProductFeatures(p);
@@ -2429,7 +2518,11 @@
         saveSession();
         closeModal();
         showToast(state.authMode === 'signup' ? 'Account created! Ready for Web & App.' : 'Signed in to PP RED-X OFFICIAL!');
-        syncShell();
+        if (state.pendingDeepLink) {
+          applyDeepLink(state.pendingDeepLink);
+        } else {
+          syncShell();
+        }
         startRealtimeUserStream();
       } catch (err) {
         $('#authModal').classList.remove('hidden');
@@ -2521,6 +2614,7 @@
   async function init() {
     bindEvents();
     const minSplash = new Promise((r) => setTimeout(r, 1400));
+    const initialDeepLink = parseDeepLinkFromUrl();
 
     try {
       const raw = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
@@ -2548,9 +2642,32 @@
     ]);
 
     renderLanding();
-    syncShell();
+    if (initialDeepLink) {
+      if (state.authenticated && state.userDoc) {
+        applyDeepLink(initialDeepLink);
+      } else {
+        state.pendingDeepLink = initialDeepLink;
+        syncShell();
+        $('#authModal').classList.remove('hidden');
+        showToast('Please sign in or create an account to view this item.');
+      }
+    } else {
+      syncShell();
+    }
     startRealtimeUserStream();
     $('#splashScreen')?.classList.add('is-done');
+
+    window.addEventListener('hashchange', () => {
+      const dl = parseDeepLinkFromUrl();
+      if (!dl) return;
+      if (state.authenticated && state.userDoc) {
+        applyDeepLink(dl);
+      } else {
+        state.pendingDeepLink = dl;
+        $('#authModal').classList.remove('hidden');
+        showToast('Please sign in or create an account to view this item.');
+      }
+    });
 
     document.addEventListener('visibilitychange', () => {
       if (!state.authenticated) return;
