@@ -2769,5 +2769,45 @@
     });
   }
 
+  function startAutoUpdateWatcher() {
+    let baselineSig = null;
+    let reloading = false;
+    async function fetchAssetSig() {
+      try {
+        const [r1, r2] = await Promise.all([
+          fetch(`app.js?t=${Date.now()}`, { method: 'HEAD', cache: 'no-store' }),
+          fetch(`styles.css?t=${Date.now()}`, { method: 'HEAD', cache: 'no-store' })
+        ]);
+        if (!r1.ok || !r2.ok) return null;
+        const s1 = r1.headers.get('etag') || r1.headers.get('last-modified') || r1.headers.get('content-length') || '';
+        const s2 = r2.headers.get('etag') || r2.headers.get('last-modified') || r2.headers.get('content-length') || '';
+        if (!s1 && !s2) return null;
+        return `${s1}|${s2}`;
+      } catch {
+        return null;
+      }
+    }
+    async function checkForSiteUpdate() {
+      if (reloading || document.visibilityState === 'hidden') return;
+      const sig = await fetchAssetSig();
+      if (!sig) return;
+      if (!baselineSig) {
+        baselineSig = sig;
+        return;
+      }
+      if (sig !== baselineSig) {
+        reloading = true;
+        showToast('New site update live — refreshing...');
+        setTimeout(() => window.location.reload(), 900);
+      }
+    }
+    checkForSiteUpdate();
+    setInterval(checkForSiteUpdate, 30000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') checkForSiteUpdate();
+    });
+  }
+
   init();
+  startAutoUpdateWatcher();
 })();
