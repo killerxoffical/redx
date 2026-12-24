@@ -806,12 +806,14 @@
         try {
           const payload = JSON.parse(e.data || 'null');
           if (!payload || payload.data === undefined) return;
+          const activeEl = document.activeElement;
+          const isTyping = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA');
           if (payload.path === '/' && payload.data && typeof payload.data === 'object') {
             state.userDoc = await pruneDeletedLicenses(payload.data);
-            syncShell();
+            if (!isTyping) syncShell();
           } else if (state.userDoc) {
             await syncUserDoc();
-            syncShell();
+            if (!isTyping) syncShell();
           }
         } catch {
           // Ignore malformed keep-alive frames
@@ -1494,7 +1496,11 @@
     const activateBtn = $('#activateProductBtn', root);
     if (state.pendingRedeemKey) {
       redeemInput.value = state.pendingRedeemKey;
+      state.redeemDraft = state.pendingRedeemKey;
       state.pendingRedeemKey = '';
+      activateBtn.disabled = redeemInput.value.trim().length < 4;
+    } else if (state.redeemDraft) {
+      redeemInput.value = state.redeemDraft;
       activateBtn.disabled = redeemInput.value.trim().length < 4;
     }
     if (licenseCountdownTimer) {
@@ -1515,6 +1521,7 @@
       licenseCountdownTimer = setInterval(tickCountdowns, 1000);
     }
     redeemInput.addEventListener('input', () => {
+      state.redeemDraft = redeemInput.value;
       activateBtn.disabled = redeemInput.value.trim().length < 4;
     });
 
@@ -1561,7 +1568,6 @@
           };
         });
 
-        await rtdb(`/users/${state.uid}/game_licenses`, 'PUT', nextGameLicenses);
         await rtdb(`/licenses/${key}/redeemed`, 'PUT', true);
         await rtdb(`/licenses/${key}/redeemed_by`, 'PUT', state.uid);
         await rtdb(`/licenses/${key}/redeemed_email`, 'PUT', u.email || '');
@@ -1571,7 +1577,9 @@
           email: u.email || '',
           redeemed_at: nowSec
         });
+        await rtdb(`/users/${state.uid}/game_licenses`, 'PUT', nextGameLicenses);
 
+        state.redeemDraft = '';
         await syncUserDoc();
         showToast(`Key ${key} activated! Unlocked in PP RED-X App.`);
         renderProfile(root);
