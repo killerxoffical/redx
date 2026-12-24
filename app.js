@@ -105,7 +105,9 @@
     chaoscruiser: 'https://play-lh.googleusercontent.com/RYqaTC2rDSBm9AsXRvOyeOPyHzsTI9ipfEB0PTxMqxoW0n4Oq0ZbbPP8Yhg15tbcNYzIi57lSqZSTr0_wM_fcTM=w1056',
     cryptominer: 'https://play-lh.googleusercontent.com/8UkFotn0akaUvpR76k2YTHolmS0NDMcho4aug7CMv1vmDbwR0HvrQBXSsQ0Lt8vBwhRziwlfHe5ie1r4lV7u=w1056',
     tile: 'https://play-lh.googleusercontent.com/V5cI5lLuashEijp7XPU89P5-15OBE2H4dlT_USr_2LXW1kJAwA1MWEit9GICYWMCpv8igQ1__yzETkqv-huZ9Tg=w1056',
-    tiletriple: 'https://play-lh.googleusercontent.com/V5cI5lLuashEijp7XPU89P5-15OBE2H4dlT_USr_2LXW1kJAwA1MWEit9GICYWMCpv8igQ1__yzETkqv-huZ9Tg=w1056'
+    tiletriple: 'https://play-lh.googleusercontent.com/V5cI5lLuashEijp7XPU89P5-15OBE2H4dlT_USr_2LXW1kJAwA1MWEit9GICYWMCpv8igQ1__yzETkqv-huZ9Tg=w1056',
+    catsmash: 'https://play-lh.googleusercontent.com/hqEq1M3N-4sWaDYNGdqRMxcG7t0JMl9Pp1TWw-fSGilV9alnfNGtzVF0nRj3s8hs7P4zNztreMQfRXxcPjWTSNw=w1056',
+    potionsort: 'https://play-lh.googleusercontent.com/MJwkFzaJoJvunmLoqCjLESZLczDYyCK2EuYPzr1ysA2DhCwFuw9FyY2uAY92GvO73xWu8zyHcHx9w3FTn_Xnlw=w1056'
   };
 
   function resolveBanner(key, text) {
