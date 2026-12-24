@@ -1817,14 +1817,38 @@
   /* ========================================================================
      D. STORE & KEY PURCHASE
      ======================================================================== */
+  function getOtherAppsList() {
+    const rawMap = (state.appUpdate && state.appUpdate.other_apps) || {};
+    const list = Object.values(rawMap).filter((a) => a && a.enabled !== false);
+    if (list.length) return list;
+    return [
+      {
+        id: 'quantix_ai',
+        name: 'QUANTIX AI',
+        category: 'AI Tool • Free',
+        version: 'v1.2.0',
+        size: '17.6 MB',
+        description: 'QUANTIX AI — Free AI Assistant App. Direct R2 Download.',
+        logo_url: 'https://pub-4c6b2dbf3a0c4862a8964b1546de6283.r2.dev/pp_other_apps/quantix_ai_logo.webp',
+        download_url: 'https://pub-4c6b2dbf3a0c4862a8964b1546de6283.r2.dev/pp_other_apps/QUANTIX_AI_v1.2.0.apk',
+        screenshots: []
+      }
+    ];
+  }
+
   function renderStore(root) {
     const sf = state.storeFilter;
-    let items = state.catalogProducts.filter((p) => {
+    const freeApps = getOtherAppsList();
+    const isOtherMode = sf.category === 'OTHER APPS';
+    let items = isOtherMode ? [] : state.catalogProducts.filter((p) => {
       if (sf.category === 'SINGLE GAME' && p.category !== 'SINGLE GAME' && p.category !== 'ALL GAMES') return false;
       if (sf.category === 'LEAGUE HACK' && p.category !== 'LEAGUE HACK') return false;
       if (sf.search && !p.name.toLowerCase().includes(sf.search.toLowerCase())) return false;
       return true;
     });
+    const filteredFreeApps = isOtherMode
+      ? freeApps.filter((a) => !sf.search || String(a.name || '').toLowerCase().includes(sf.search.toLowerCase()))
+      : [];
 
     if (sf.sort === 'az') items.sort((a, b) => a.name.localeCompare(b.name));
     if (sf.sort === 'low') items.sort((a, b) => a.priceBDT - b.priceBDT);
@@ -1842,16 +1866,16 @@
         <span class="badge badge-accent">${state.catalogProducts.length} products available</span>
       </div>
 
-      <div class="grid-3 store-cat-grid" style="margin-bottom:22px;">
+      <div class="store-cat-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:22px;">
         <button type="button" class="category-banner ${sf.category === 'ALL' ? 'is-active' : ''}" data-cat="ALL">
           <div class="cat-eyebrow" style="font-size:11px;font-weight:700;color:${sf.category === 'ALL' ? 'var(--color-accent-text)' : 'var(--color-text-tertiary)'};">CATEGORY</div>
-          <div class="cat-title" style="font-size:17px;font-weight:800;color:#fff;margin-top:4px;">ALL PACKAGES</div>
+          <div class="cat-title" style="font-size:16px;font-weight:800;color:#fff;margin-top:4px;">ALL PACKAGES</div>
           <div class="cat-count" style="font-size:12px;color:var(--color-text-tertiary);margin-top:4px;">${state.catalogProducts.length} total items</div>
         </button>
 
         <button type="button" class="category-banner ${sf.category === 'SINGLE GAME' ? 'is-active' : ''}" data-cat="SINGLE GAME">
           <div class="cat-eyebrow" style="font-size:11px;font-weight:700;color:${sf.category === 'SINGLE GAME' ? 'var(--color-accent-text)' : 'var(--color-text-tertiary)'};">OFFERWALL</div>
-          <div class="cat-title" style="font-size:17px;font-weight:800;color:#fff;margin-top:4px;display:flex;align-items:center;gap:8px;">
+          <div class="cat-title" style="font-size:16px;font-weight:800;color:#fff;margin-top:4px;display:flex;align-items:center;gap:8px;">
             <img src="assets/all_games_logo.png" alt="Offerwall Games" style="width:22px;height:22px;border-radius:6px;object-fit:cover;flex-shrink:0;" />
             <span>OFFERWALL GAMES HACK</span>
           </div>
@@ -1860,27 +1884,68 @@
 
         <button type="button" class="category-banner ${sf.category === 'LEAGUE HACK' ? 'is-active' : ''}" data-cat="LEAGUE HACK">
           <div class="cat-eyebrow" style="font-size:11px;font-weight:700;color:${sf.category === 'LEAGUE HACK' ? 'var(--color-accent-text)' : 'var(--color-text-tertiary)'};">LEAGUE</div>
-          <div class="cat-title" style="font-size:17px;font-weight:800;color:#fff;margin-top:4px;display:flex;align-items:center;gap:8px;">
+          <div class="cat-title" style="font-size:16px;font-weight:800;color:#fff;margin-top:4px;display:flex;align-items:center;gap:8px;">
             <img src="assets/pp_logo.png" alt="Play Point" style="width:22px;height:22px;border-radius:6px;object-fit:contain;flex-shrink:0;" />
             <span>PLAY POINT LEAGUE HACK</span>
           </div>
           <div class="cat-count" style="font-size:12px;color:var(--color-text-tertiary);margin-top:4px;">${lgCount} ${lgCount === 1 ? 'game' : 'games'} available</div>
         </button>
+
+        <button type="button" class="category-banner ${isOtherMode ? 'is-active' : ''}" data-cat="OTHER APPS">
+          <div class="cat-eyebrow" style="font-size:11px;font-weight:700;color:${isOtherMode ? '#34d399' : 'var(--color-text-tertiary)'};">FREE APPS</div>
+          <div class="cat-title" style="font-size:16px;font-weight:800;color:#fff;margin-top:4px;display:flex;align-items:center;gap:8px;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:rgba(16,185,129,0.2);color:#34d399;font-size:13px;">⬇</span>
+            <span>OTHER APPS (FREE)</span>
+          </div>
+          <div class="cat-count" style="font-size:12px;color:var(--color-text-tertiary);margin-top:4px;">${freeApps.length} free ${freeApps.length === 1 ? 'app' : 'apps'}</div>
+        </button>
       </div>
 
       <div class="card" style="padding:16px;margin-bottom:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
-        <input class="input" id="storeSearch" type="search" value="${sf.search}" placeholder="Search game or package..." style="max-width:320px;" />
+        <input class="input" id="storeSearch" type="search" value="${sf.search}" placeholder="${isOtherMode ? 'Search free app...' : 'Search game or package...'}" style="max-width:320px;" />
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <select class="select" id="storeSort" style="width:auto;">
+          <select class="select" id="storeSort" style="width:auto;${isOtherMode ? 'display:none;' : ''}">
             <option value="popular" ${sf.sort === 'popular' ? 'selected' : ''}>Featured</option>
             <option value="az" ${sf.sort === 'az' ? 'selected' : ''}>Name: A to Z</option>
             <option value="low" ${sf.sort === 'low' ? 'selected' : ''}>Lowest price</option>
             <option value="high" ${sf.sort === 'high' ? 'selected' : ''}>Highest price</option>
           </select>
-          <span style="font-size:13px;color:var(--color-text-tertiary);">${items.length} found</span>
+          <span style="font-size:13px;color:var(--color-text-tertiary);">${isOtherMode ? filteredFreeApps.length : items.length} found</span>
         </div>
       </div>
 
+      ${isOtherMode ? `
+      <div class="grid-3">
+        ${filteredFreeApps.map((a) => {
+          const ssList = Array.isArray(a.screenshots) ? a.screenshots.filter(Boolean) : [];
+          return `
+          <article class="card" style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <img src="${escHtml(a.logo_url || 'assets/ic_pp_watermark.png')}" alt="${escHtml(a.name)}" style="width:56px;height:56px;border-radius:14px;object-fit:cover;background:#11151a;border:1px solid var(--color-border-subtle);flex-shrink:0;" onerror="this.src='assets/ic_pp_watermark.png'" />
+              <div style="min-width:0;flex:1;">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong style="font-size:16px;color:#fff;">${escHtml(a.name || 'Free App')}</strong>
+                  <span class="badge badge-success">FREE</span>
+                </div>
+                <div style="font-size:12px;color:var(--color-text-muted);margin-top:3px;">
+                  ${escHtml(a.category || 'Free App')}${a.version ? ' • ' + escHtml(a.version) : ''}${a.size ? ' • ' + escHtml(a.size) : ''}
+                </div>
+              </div>
+            </div>
+            ${a.description ? `<p style="margin:0;font-size:13px;color:var(--color-text-secondary);line-height:1.5;">${escHtml(a.description)}</p>` : ''}
+            ${ssList.length ? `
+              <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;">
+                ${ssList.map((ss) => `<img src="${escHtml(ss)}" alt="Screenshot" style="height:170px;width:auto;border-radius:10px;border:1px solid var(--color-border-subtle);object-fit:cover;flex-shrink:0;" />`).join('')}
+              </div>
+            ` : ''}
+            <a href="${escHtml(a.download_url || '#')}" target="_blank" rel="noopener" class="btn btn-primary btn-block" style="margin-top:auto;text-align:center;text-decoration:none;background:linear-gradient(135deg,#10b981,#059669);border-color:#059669;color:#fff;font-weight:800;">
+              ⬇ Download Free APK
+            </a>
+          </article>
+          `;
+        }).join('')}
+      </div>
+      ` : `
       <div class="grid-3">
         ${items.map((p) => {
           const assets = getGameAssets(p.id, p.name);
@@ -1907,6 +1972,7 @@
         `;
         }).join('')}
       </div>
+      `}
     `;
 
     $$('.category-banner', root).forEach((b) => b.addEventListener('click', () => { sf.category = b.dataset.cat; renderStore(root); }));
