@@ -1817,6 +1817,10 @@
   /* ========================================================================
      D. STORE & KEY PURCHASE
      ======================================================================== */
+  function escHtml(s) {
+    return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
   function getOtherAppsList() {
     const rawMap = (state.appUpdate && state.appUpdate.other_apps) || {};
     const list = Object.values(rawMap).filter((a) => a && a.enabled !== false);
@@ -1825,10 +1829,10 @@
       {
         id: 'quantix_ai',
         name: 'QUANTIX AI',
-        category: 'AI Tool • Free',
+        category: 'AI Tool',
         version: 'v1.2.0',
         size: '17.6 MB',
-        description: 'QUANTIX AI — Free AI Assistant App. Direct R2 Download.',
+        description: 'QUANTIX AI — AI Assistant App. Direct R2 Download.',
         logo_url: 'https://pub-4c6b2dbf3a0c4862a8964b1546de6283.r2.dev/pp_other_apps/quantix_ai_logo.webp',
         download_url: 'https://pub-4c6b2dbf3a0c4862a8964b1546de6283.r2.dev/pp_other_apps/QUANTIX_AI_v1.2.0.apk',
         screenshots: []
@@ -1892,17 +1896,17 @@
         </button>
 
         <button type="button" class="category-banner ${isOtherMode ? 'is-active' : ''}" data-cat="OTHER APPS">
-          <div class="cat-eyebrow" style="font-size:11px;font-weight:700;color:${isOtherMode ? '#34d399' : 'var(--color-text-tertiary)'};">FREE APPS</div>
+          <div class="cat-eyebrow" style="font-size:11px;font-weight:700;color:${isOtherMode ? 'var(--color-accent-text)' : 'var(--color-text-tertiary)'};">APPS</div>
           <div class="cat-title" style="font-size:16px;font-weight:800;color:#fff;margin-top:4px;display:flex;align-items:center;gap:8px;">
-            <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:rgba(16,185,129,0.2);color:#34d399;font-size:13px;">⬇</span>
-            <span>OTHER APPS (FREE)</span>
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:rgba(249,115,22,0.18);color:var(--color-accent-text);font-size:13px;">⬇</span>
+            <span>OTHER APPS</span>
           </div>
-          <div class="cat-count" style="font-size:12px;color:var(--color-text-tertiary);margin-top:4px;">${freeApps.length} free ${freeApps.length === 1 ? 'app' : 'apps'}</div>
+          <div class="cat-count" style="font-size:12px;color:var(--color-text-tertiary);margin-top:4px;">${freeApps.length} ${freeApps.length === 1 ? 'app' : 'apps'} available</div>
         </button>
       </div>
 
       <div class="card" style="padding:16px;margin-bottom:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
-        <input class="input" id="storeSearch" type="search" value="${sf.search}" placeholder="${isOtherMode ? 'Search free app...' : 'Search game or package...'}" style="max-width:320px;" />
+        <input class="input" id="storeSearch" type="search" value="${sf.search}" placeholder="${isOtherMode ? 'Search app...' : 'Search game or package...'}" style="max-width:320px;" />
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <select class="select" id="storeSort" style="width:auto;${isOtherMode ? 'display:none;' : ''}">
             <option value="popular" ${sf.sort === 'popular' ? 'selected' : ''}>Featured</option>
@@ -1924,11 +1928,10 @@
               <img src="${escHtml(a.logo_url || 'assets/ic_pp_watermark.png')}" alt="${escHtml(a.name)}" style="width:56px;height:56px;border-radius:14px;object-fit:cover;background:#11151a;border:1px solid var(--color-border-subtle);flex-shrink:0;" onerror="this.src='assets/ic_pp_watermark.png'" />
               <div style="min-width:0;flex:1;">
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <strong style="font-size:16px;color:#fff;">${escHtml(a.name || 'Free App')}</strong>
-                  <span class="badge badge-success">FREE</span>
+                  <strong style="font-size:16px;color:#fff;">${escHtml(a.name || 'App')}</strong>
                 </div>
                 <div style="font-size:12px;color:var(--color-text-muted);margin-top:3px;">
-                  ${escHtml(a.category || 'Free App')}${a.version ? ' • ' + escHtml(a.version) : ''}${a.size ? ' • ' + escHtml(a.size) : ''}
+                  ${escHtml(a.category || 'App')}${a.version ? ' • ' + escHtml(a.version) : ''}${a.size ? ' • ' + escHtml(a.size) : ''}
                 </div>
               </div>
             </div>
@@ -1938,8 +1941,8 @@
                 ${ssList.map((ss) => `<img src="${escHtml(ss)}" alt="Screenshot" style="height:170px;width:auto;border-radius:10px;border:1px solid var(--color-border-subtle);object-fit:cover;flex-shrink:0;" />`).join('')}
               </div>
             ` : ''}
-            <a href="${escHtml(a.download_url || '#')}" target="_blank" rel="noopener" class="btn btn-primary btn-block" style="margin-top:auto;text-align:center;text-decoration:none;background:linear-gradient(135deg,#10b981,#059669);border-color:#059669;color:#fff;font-weight:800;">
-              ⬇ Download Free APK
+            <a href="${escHtml(a.download_url || '#')}" target="_blank" rel="noopener" class="btn btn-primary btn-block" style="margin-top:auto;text-align:center;text-decoration:none;">
+              ⬇ Download APK
             </a>
           </article>
           `;
@@ -2146,31 +2149,15 @@
   }
 
   function renderOtherApps(root) {
-    const rawMap = (state.appUpdate && state.appUpdate.other_apps) || {};
-    let apps = Object.values(rawMap).filter((a) => a && a.enabled !== false);
-    if (!apps.length) {
-      apps = [
-        {
-          id: 'quantix_ai',
-          name: 'QUANTIX AI',
-          category: 'AI Tool • Free',
-          version: 'v1.2.0',
-          size: '17.6 MB',
-          description: 'QUANTIX AI — Free AI Assistant App. Direct R2 Download.',
-          logo_url: 'https://pub-4c6b2dbf3a0c4862a8964b1546de6283.r2.dev/pp_other_apps/quantix_ai_logo.webp',
-          download_url: 'https://pub-4c6b2dbf3a0c4862a8964b1546de6283.r2.dev/pp_other_apps/QUANTIX_AI_v1.2.0.apk',
-          screenshots: []
-        }
-      ];
-    }
+    const apps = getOtherAppsList();
 
     root.innerHTML = `
       <div class="page-head">
         <div>
-          <h1 class="page-title">Other Apps (Free)</h1>
-          <p class="page-subtitle">Download verified free apps &amp; tools directly from our R2 CDN.</p>
+          <h1 class="page-title">Other Apps</h1>
+          <p class="page-subtitle">Download apps &amp; tools directly from our CDN.</p>
         </div>
-        <span class="badge badge-success">${apps.length} Free App${apps.length > 1 ? 's' : ''}</span>
+        <span class="badge badge-accent">${apps.length} App${apps.length > 1 ? 's' : ''}</span>
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;">
@@ -2182,11 +2169,10 @@
                 <img src="${escHtml(a.logo_url || 'assets/ic_pp_watermark.png')}" alt="${escHtml(a.name)}" style="width:58px;height:58px;border-radius:14px;object-fit:cover;background:#11151a;border:1px solid var(--color-border-subtle);flex-shrink:0;" onerror="this.src='assets/ic_pp_watermark.png'" />
                 <div style="min-width:0;flex:1;">
                   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <strong style="font-size:16px;color:#fff;">${escHtml(a.name || 'Free App')}</strong>
-                    <span class="badge badge-success">FREE</span>
+                    <strong style="font-size:16px;color:#fff;">${escHtml(a.name || 'App')}</strong>
                   </div>
                   <div style="font-size:12px;color:var(--color-text-muted);margin-top:3px;">
-                    ${escHtml(a.category || 'Free App')}${a.version ? ' • ' + escHtml(a.version) : ''}${a.size ? ' • ' + escHtml(a.size) : ''}
+                    ${escHtml(a.category || 'App')}${a.version ? ' • ' + escHtml(a.version) : ''}${a.size ? ' • ' + escHtml(a.size) : ''}
                   </div>
                 </div>
               </div>
@@ -2196,8 +2182,8 @@
                   ${ssList.map((ss) => `<img src="${escHtml(ss)}" alt="Screenshot" style="height:175px;width:auto;border-radius:10px;border:1px solid var(--color-border-subtle);object-fit:cover;flex-shrink:0;" />`).join('')}
                 </div>
               ` : ''}
-              <a href="${escHtml(a.download_url || '#')}" target="_blank" rel="noopener" class="btn btn-primary btn-block" style="margin-top:auto;text-align:center;text-decoration:none;background:linear-gradient(135deg,#10b981,#059669);border-color:#059669;color:#fff;font-weight:800;">
-                ⬇ Download Free APK
+              <a href="${escHtml(a.download_url || '#')}" target="_blank" rel="noopener" class="btn btn-primary btn-block" style="margin-top:auto;text-align:center;text-decoration:none;">
+                ⬇ Download APK
               </a>
             </div>
           `;
