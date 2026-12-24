@@ -58,6 +58,7 @@
     dragondown: 'assets/ic_g_dd.png',
     deepseadiver: 'assets/ic_g_ds.png',
     forestcleaner: 'assets/ic_g_fc.png',
+    catsmash: 'assets/ic_g_cs.png',
     flowscapes: 'assets/ic_g_fs.png',
     oneshotpool: 'assets/ic_g_osp.png',
     pandaclimbing: 'assets/ic_g_pc.png',
@@ -131,6 +132,7 @@
       else if (text.includes('dragon')) icon = 'assets/ic_g_dd.png';
       else if (text.includes('diver') || text.includes('sea')) icon = 'assets/ic_g_ds.png';
       else if (text.includes('forest')) icon = 'assets/ic_g_fc.png';
+      else if (text.includes('cat smash') || text.includes('catsmash')) icon = 'assets/ic_g_cs.png';
       else if (text.includes('flow')) icon = 'assets/ic_g_fs.png';
       else if (text.includes('pool') || text.includes('oneshot')) icon = 'assets/ic_g_osp.png';
       else if (text.includes('panda')) icon = 'assets/ic_g_pc.png';
@@ -232,6 +234,17 @@
       name: 'Forest Cleaner',
       category: 'SINGLE GAME',
       subtitle: 'Coin Injector • Level Bypass • Fast Milestone Tracking',
+      durationDays: 30,
+      priceBDT: 200,
+      status: 'active',
+      os: 'Android',
+      plans: [{ days: 30, price: 200, label: '30 Days Single Game' }]
+    },
+    {
+      id: 'catsmash',
+      name: 'Cat Smash: Home Wreaker',
+      category: 'SINGLE GAME',
+      subtitle: '1-Tap Auto Complete • Auto-Loop • Ad-Skip ON/OFF',
       durationDays: 30,
       priceBDT: 200,
       status: 'active',
