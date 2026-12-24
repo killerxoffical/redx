@@ -11,7 +11,7 @@
   const ADMIN_TG_HANDLE = '@Blackmoney54';
   const ADMIN_TG_URL = 'https://t.me/Blackmoney54';
   const SESSION_KEY = 'pp_redx_web_session_v1';
-  const CATALOG_CACHE_KEY = 'pp_redx_catalog_cache_v1';
+  const CATALOG_CACHE_KEY = 'pp_redx_catalog_cache_v2';
   const GW_CACHE_KEY = 'pp_redx_gw_cache_v1';
   const RL_KEY = 'pp_redx_rl_v1';
   let userEventSource = null;
