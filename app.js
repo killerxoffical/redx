@@ -875,6 +875,15 @@
     return `${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
   }
 
+  function shortDeviceName(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return '';
+    // Strip ALL-CAPS manufacturer prefix like "INFINIX MOBILITY LIMITED Infinix X689B"
+    const m = s.match(/^(?:[A-Z0-9&.,-]{2,}\s+){2,}([A-Z][a-z].*)$/);
+    if (m && m[1]) return m[1].trim();
+    return s.replace(/^(INFINIX MOBILITY LIMITED|TECNO MOBILE LIMITED|ITEL MOBILE LIMITED|SAMSUNG ELECTRONICS|XIAOMI CORPORATION|HUAWEI TECHNOLOGIES)\s+/i, '').trim();
+  }
+
   function getUserLicensesArray() {
     const gl = state.userDoc?.game_licenses || {};
     return Object.entries(gl).map(([gid, info]) => {
@@ -882,11 +891,12 @@
       const exp = Number(info?.expires_at || 0);
       const nowSec = Math.floor(Date.now() / 1000);
       const active = exp === 0 || exp > nowSec;
+      const devLabel = shortDeviceName(state.userDoc?.device_model) || (state.userDoc?.bound_device_id ? 'Android Device' : 'Unbound');
       return {
         gid,
         product: gid === 'all_offerwall' || gid === 'all' ? 'FULL OFFERWALL PACKAGE' : (prod?.name || gid.toUpperCase()),
         key: info?.key || info?.license_key || 'DIRECT-ACTIVATED',
-        device: state.userDoc?.device_model || (state.userDoc?.bound_device_id ? 'Android Device' : 'Unbound'),
+        device: devLabel,
         expiresAt: exp,
         validity: formatRemainingDHMS(exp),
         status: active ? 'Active' : 'Expired'
@@ -1271,7 +1281,7 @@
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
                 <div style="display:flex;align-items:center;gap:8px;">
                   ${ICONS.phone}
-                  <strong style="color:#fff;">${u.device_model || 'Not Bound Yet'}</strong>
+                  <strong style="color:#fff;">${shortDeviceName(u.device_model) || 'Not Bound Yet'}</strong>
                 </div>
                 <span class="badge ${hwid ? 'badge-success' : 'badge-warning'}">
                   ${hwid ? 'Linked' : 'Unbound'}
@@ -2457,7 +2467,7 @@
           <div class="card-muted" style="margin-bottom:16px;font-size:13px;display:flex;flex-direction:column;gap:6px;">
             <div style="display:flex;justify-content:space-between;"><span style="color:var(--color-text-tertiary);">Last App Update</span><strong>${lastUpd}</strong></div>
             <div style="display:flex;justify-content:space-between;"><span style="color:var(--color-text-tertiary);">Your Last Used / Login</span><strong>${lastUsed}</strong></div>
-            <div style="display:flex;justify-content:space-between;"><span style="color:var(--color-text-tertiary);">Bound Device</span><strong>${u.device_model || 'Not Bound Yet'}</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span style="color:var(--color-text-tertiary);">Bound Device</span><strong>${shortDeviceName(u.device_model) || 'Not Bound Yet'}</strong></div>
           </div>
           ${apkUrl !== '#'
             ? `<a href="${apkUrl}" target="_blank" rel="noopener" class="btn btn-primary">Download PP RED-X APK →</a>`
