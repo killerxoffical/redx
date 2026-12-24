@@ -1028,6 +1028,7 @@
       case 'payments': renderPayments(root); break;
       case 'store': renderStore(root); break;
       case 'store-detail': renderStoreDetail(root); break;
+      case 'other-app-detail': renderOtherAppDetail(root); break;
       case 'other-apps': renderOtherApps(root); break;
       case 'downloads': renderDownloads(root); break;
       case 'download-category': renderDownloadCategory(root); break;
@@ -1823,21 +1824,33 @@
 
   function getOtherAppsList() {
     const rawMap = (state.appUpdate && state.appUpdate.other_apps) || {};
-    const list = Object.values(rawMap).filter((a) => a && a.enabled !== false);
-    if (list.length) return list;
-    return [
-      {
-        id: 'quantix_ai',
-        name: 'QUANTIX AI',
-        category: 'AI Tool',
-        version: 'v1.2.0',
-        size: '17.6 MB',
-        description: 'QUANTIX AI — AI Assistant App. Direct R2 Download.',
-        logo_url: 'https://pub-4c6b2dbf3a0c4862a8964b1546de6283.r2.dev/pp_other_apps/quantix_ai_logo.webp',
-        download_url: 'https://pub-4c6b2dbf3a0c4862a8964b1546de6283.r2.dev/pp_other_apps/QUANTIX_AI_v1.2.0.apk',
-        screenshots: []
-      }
-    ];
+    return Object.values(rawMap).filter((a) => a && a.enabled !== false);
+  }
+
+  function renderOtherAppCardHtml(a) {
+    const meta = [a.category || 'App', a.version, a.size].filter(Boolean).join(' • ');
+    return `
+      <article class="card other-app-card" style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img src="${escHtml(a.logo_url || 'assets/ic_pp_watermark.png')}" alt="${escHtml(a.name)}" style="width:56px;height:56px;border-radius:14px;object-fit:cover;background:#11151a;border:1px solid var(--color-border-subtle);flex-shrink:0;" onerror="this.src='assets/ic_pp_watermark.png'" />
+          <div style="min-width:0;flex:1;">
+            <strong style="font-size:16px;color:#fff;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(a.name || 'App')}</strong>
+            <div style="font-size:12px;color:var(--color-text-muted);margin-top:3px;">${escHtml(meta)}</div>
+          </div>
+        </div>
+        ${a.description ? `<p style="margin:0;font-size:13px;color:var(--color-text-secondary);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${escHtml(a.description)}</p>` : ''}
+        <button type="button" class="btn btn-store-view open-other-app-btn" data-id="${escHtml(a.id || a.name)}" style="margin-top:auto;">→ View App</button>
+      </article>
+    `;
+  }
+
+  function bindOtherAppCards(root) {
+    $$('.open-other-app-btn', root).forEach((b) => {
+      b.addEventListener('click', () => {
+        state.selectedOtherAppId = b.dataset.id;
+        navigate('other-app-detail');
+      });
+    });
   }
 
   function renderStore(root) {
@@ -1919,35 +1932,15 @@
       </div>
 
       ${isOtherMode ? `
-      <div class="grid-3">
-        ${filteredFreeApps.map((a) => {
-          const ssList = Array.isArray(a.screenshots) ? a.screenshots.filter(Boolean) : [];
-          return `
-          <article class="card" style="display:flex;flex-direction:column;gap:14px;">
-            <div style="display:flex;align-items:center;gap:12px;">
-              <img src="${escHtml(a.logo_url || 'assets/ic_pp_watermark.png')}" alt="${escHtml(a.name)}" style="width:56px;height:56px;border-radius:14px;object-fit:cover;background:#11151a;border:1px solid var(--color-border-subtle);flex-shrink:0;" onerror="this.src='assets/ic_pp_watermark.png'" />
-              <div style="min-width:0;flex:1;">
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <strong style="font-size:16px;color:#fff;">${escHtml(a.name || 'App')}</strong>
-                </div>
-                <div style="font-size:12px;color:var(--color-text-muted);margin-top:3px;">
-                  ${escHtml(a.category || 'App')}${a.version ? ' • ' + escHtml(a.version) : ''}${a.size ? ' • ' + escHtml(a.size) : ''}
-                </div>
-              </div>
-            </div>
-            ${a.description ? `<p style="margin:0;font-size:13px;color:var(--color-text-secondary);line-height:1.5;">${escHtml(a.description)}</p>` : ''}
-            ${ssList.length ? `
-              <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;">
-                ${ssList.map((ss) => `<img src="${escHtml(ss)}" alt="Screenshot" style="height:170px;width:auto;border-radius:10px;border:1px solid var(--color-border-subtle);object-fit:cover;flex-shrink:0;" />`).join('')}
-              </div>
-            ` : ''}
-            <a href="${escHtml(a.download_url || '#')}" target="_blank" rel="noopener" class="btn btn-primary btn-block" style="margin-top:auto;text-align:center;text-decoration:none;">
-              ⬇ Download APK
-            </a>
-          </article>
-          `;
-        }).join('')}
-      </div>
+      ${filteredFreeApps.length ? `
+        <div class="grid-3">
+          ${filteredFreeApps.map(renderOtherAppCardHtml).join('')}
+        </div>
+      ` : `
+        <div class="card" style="text-align:center;padding:36px 20px;color:var(--color-text-tertiary);">
+          No apps available yet.
+        </div>
+      `}
       ` : `
       <div class="grid-3">
         ${items.map((p) => {
@@ -1987,6 +1980,90 @@
         const prod = state.catalogProducts.find((x) => x.id === state.selectedProductId);
         state.productConfig.days = prod?.plans?.[0]?.days || 30;
         navigate('store-detail');
+      });
+    });
+    bindOtherAppCards(root);
+  }
+
+  function renderOtherAppDetail(root) {
+    const apps = getOtherAppsList();
+    const a = apps.find((x) => (x.id || x.name) === state.selectedOtherAppId) || apps[0];
+    if (!a) {
+      state.storeFilter.category = 'OTHER APPS';
+      renderStore(root);
+      return;
+    }
+    const ssList = Array.isArray(a.screenshots) ? a.screenshots.filter(Boolean) : [];
+    const hasUrl = Boolean(a.download_url && a.download_url !== '#');
+    const updatedText = a.updated_at ? formatDate(a.updated_at) : (a.created_at ? formatDate(a.created_at) : '');
+
+    root.innerHTML = `
+      <div class="page-head">
+        <div>
+          <button type="button" class="btn btn-secondary btn-sm" id="backOtherAppsBtn" style="margin-bottom:10px;">← Back to store</button>
+          <div style="font-size:12px;color:var(--color-text-tertiary);">Store / OTHER APPS / ${escHtml(a.name || 'App')}</div>
+          <h1 class="page-title" style="margin-top:6px;">${escHtml(a.name || 'App')}</h1>
+        </div>
+        ${a.category ? `<span class="badge badge-accent">${escHtml(a.category)}</span>` : ''}
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;gap:20px;margin-bottom:18px;">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:16px;min-width:0;flex:1;">
+            <img src="${escHtml(a.logo_url || 'assets/ic_pp_watermark.png')}" alt="${escHtml(a.name)}" style="width:76px;height:76px;border-radius:18px;object-fit:cover;background:#11151a;border:1px solid var(--color-border-subtle);flex-shrink:0;" onerror="this.src='assets/ic_pp_watermark.png'" />
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:22px;font-weight:800;color:#fff;line-height:1.2;">${escHtml(a.name || 'App')}</div>
+              ${a.package_name ? `<div style="font-size:12px;color:var(--color-text-tertiary);margin-top:4px;">${escHtml(a.package_name)}</div>` : ''}
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+                ${a.category ? `<span class="badge">${escHtml(a.category)}</span>` : ''}
+                ${a.version ? `<span class="badge badge-accent">${escHtml(a.version)}</span>` : ''}
+                ${a.size ? `<span class="badge">${escHtml(a.size)}</span>` : ''}
+              </div>
+            </div>
+          </div>
+          <div style="min-width:210px;">
+            ${hasUrl
+              ? `<a href="${escHtml(a.download_url)}" target="_blank" rel="noopener" class="btn btn-primary btn-block" style="text-align:center;text-decoration:none;padding:12px 20px;font-size:15px;">⬇ Download APK</a>`
+              : `<button type="button" class="btn btn-secondary btn-block" id="noApkBtn">Download Unavailable</button>`}
+          </div>
+        </div>
+      </div>
+
+      ${ssList.length ? `
+        <div class="card" style="margin-bottom:18px;">
+          <h2 class="card-title" style="margin-bottom:12px;">Screenshots</h2>
+          <div style="display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;">
+            ${ssList.map((ss, idx) => `<img src="${escHtml(ss)}" alt="Screenshot ${idx + 1}" class="other-app-ss-img" data-src="${escHtml(ss)}" style="height:260px;width:auto;border-radius:12px;border:1px solid var(--color-border-subtle);object-fit:cover;flex-shrink:0;cursor:pointer;" />`).join('')}
+          </div>
+        </div>
+      ` : ''}
+
+      <div class="grid-2" style="grid-template-columns:1.25fr 0.75fr;">
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:10px;">About this app</h2>
+          <p style="margin:0;font-size:14px;color:var(--color-text-secondary);line-height:1.65;white-space:pre-line;">${escHtml(a.description || `${a.name || 'This app'} is available for Android devices.`)}</p>
+        </div>
+        <div class="card" style="height:fit-content;">
+          <h2 class="card-title" style="margin-bottom:12px;">App info</h2>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
+            ${a.version ? `<div style="display:flex;justify-content:space-between;"><span style="color:var(--color-text-tertiary);">Version</span><strong>${escHtml(a.version)}</strong></div>` : ''}
+            ${a.size ? `<div style="display:flex;justify-content:space-between;"><span style="color:var(--color-text-tertiary);">Download Size</span><strong>${escHtml(a.size)}</strong></div>` : ''}
+            ${a.category ? `<div style="display:flex;justify-content:space-between;"><span style="color:var(--color-text-tertiary);">Category</span><strong>${escHtml(a.category)}</strong></div>` : ''}
+            ${a.package_name ? `<div style="display:flex;justify-content:space-between;gap:12px;"><span style="color:var(--color-text-tertiary);">Package</span><strong style="word-break:break-all;text-align:right;">${escHtml(a.package_name)}</strong></div>` : ''}
+            ${updatedText ? `<div style="display:flex;justify-content:space-between;"><span style="color:var(--color-text-tertiary);">Updated</span><strong>${escHtml(updatedText)}</strong></div>` : ''}
+          </div>
+        </div>
+      </div>
+    `;
+
+    $('#backOtherAppsBtn', root).addEventListener('click', () => {
+      state.storeFilter.category = 'OTHER APPS';
+      navigate('store');
+    });
+    $('#noApkBtn', root)?.addEventListener('click', () => showToast('Download link not configured yet.'));
+    $$('.other-app-ss-img', root).forEach((img) => {
+      img.addEventListener('click', () => {
+        openModal(a.name || 'Screenshot', `<div style="text-align:center;"><img src="${escHtml(img.dataset.src)}" alt="Screenshot" style="max-width:100%;max-height:72vh;border-radius:12px;" /></div>`);
       });
     });
   }
@@ -2155,41 +2232,22 @@
       <div class="page-head">
         <div>
           <h1 class="page-title">Other Apps</h1>
-          <p class="page-subtitle">Download apps &amp; tools directly from our CDN.</p>
+          <p class="page-subtitle">Explore Android apps &amp; tools.</p>
         </div>
-        <span class="badge badge-accent">${apps.length} App${apps.length > 1 ? 's' : ''}</span>
+        <span class="badge badge-accent">${apps.length} App${apps.length === 1 ? '' : 's'}</span>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;">
-        ${apps.map((a) => {
-          const ssList = Array.isArray(a.screenshots) ? a.screenshots.filter(Boolean) : [];
-          return `
-            <div class="card" style="display:flex;flex-direction:column;gap:14px;">
-              <div style="display:flex;align-items:center;gap:12px;">
-                <img src="${escHtml(a.logo_url || 'assets/ic_pp_watermark.png')}" alt="${escHtml(a.name)}" style="width:58px;height:58px;border-radius:14px;object-fit:cover;background:#11151a;border:1px solid var(--color-border-subtle);flex-shrink:0;" onerror="this.src='assets/ic_pp_watermark.png'" />
-                <div style="min-width:0;flex:1;">
-                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <strong style="font-size:16px;color:#fff;">${escHtml(a.name || 'App')}</strong>
-                  </div>
-                  <div style="font-size:12px;color:var(--color-text-muted);margin-top:3px;">
-                    ${escHtml(a.category || 'App')}${a.version ? ' • ' + escHtml(a.version) : ''}${a.size ? ' • ' + escHtml(a.size) : ''}
-                  </div>
-                </div>
-              </div>
-              ${a.description ? `<p style="margin:0;font-size:13px;color:var(--color-text-secondary);line-height:1.5;">${escHtml(a.description)}</p>` : ''}
-              ${ssList.length ? `
-                <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;">
-                  ${ssList.map((ss) => `<img src="${escHtml(ss)}" alt="Screenshot" style="height:175px;width:auto;border-radius:10px;border:1px solid var(--color-border-subtle);object-fit:cover;flex-shrink:0;" />`).join('')}
-                </div>
-              ` : ''}
-              <a href="${escHtml(a.download_url || '#')}" target="_blank" rel="noopener" class="btn btn-primary btn-block" style="margin-top:auto;text-align:center;text-decoration:none;">
-                ⬇ Download APK
-              </a>
-            </div>
-          `;
-        }).join('')}
-      </div>
+      ${apps.length ? `
+        <div class="grid-3">
+          ${apps.map(renderOtherAppCardHtml).join('')}
+        </div>
+      ` : `
+        <div class="card" style="text-align:center;padding:36px 20px;color:var(--color-text-tertiary);">
+          No apps available yet.
+        </div>
+      `}
     `;
+    bindOtherAppCards(root);
   }
 
   /* ========================================================================
