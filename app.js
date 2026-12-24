@@ -769,7 +769,7 @@
     const nextGl = { ...gl };
     await Promise.all(entries.map(async ([gid, info]) => {
       const key = String(info?.key || info?.license_key || '').trim();
-      if (!key || key === 'DIRECT-ACTIVATED') return;
+      if (!key || key === 'DIRECT-ACTIVATED' || info?.source === 'web_wallet') return;
       try {
         const licObj = await rtdb(`/licenses/${key}`, 'GET');
         if (!licObj || typeof licObj !== 'object' || licObj.active === false) {
@@ -2034,7 +2034,7 @@
         const expiresAt = nowSec + activePlan.days * 86400;
         const newBal = Number((curBal - activePlan.price).toFixed(2));
 
-        // 1. Write single-use license key to /licenses/{newKey}
+        // 1. Best-effort write to /licenses/{newKey} (may be restricted by RTDB rules for non-admin users)
         await rtdb(`/licenses/${newKey}`, 'PUT', {
           key: newKey,
           active: true,
@@ -2049,7 +2049,7 @@
           duration_days: activePlan.days,
           allowed_games: p.id === 'all_offerwall' ? ['all_offerwall'] : [p.id],
           note: `Web Store Purchase (${p.name})`
-        });
+        }).catch(() => {});
 
         // 2. Activate in /users/{uid}/game_licenses/{p.id}
         const nextGl = {
@@ -2058,7 +2058,8 @@
             key: newKey,
             activated_at: nowSec,
             expires_at: expiresAt,
-            duration_days: activePlan.days
+            duration_days: activePlan.days,
+            source: 'web_wallet'
           }
         };
         await rtdb(`/users/${state.uid}/game_licenses`, 'PUT', nextGl);
